@@ -1,0 +1,1206 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>کمریار</title>
+<meta name="claude:search" content="کمریار (BackMate): برنامه تمرینی دوزبانه (فارسی و انگلیسی) حدود ده دقیقه‌ای برای گودی کمر (هایپرلوردوز، تیلت قدامی لگن) برای کسانی که زیاد پشت میز می‌نشینند. مدل سه‌بعدی آناتومی با استخوان‌ها و عضلات، تایمر هدایت‌شده، ثبت روزانه حرکات و درد، و یادآور استراحت. Bilingual Persian and English lower-back posture exercise tracker with 3D animations.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800&display=swap">
+<script type="application/json" id="claude-artifacts-manifest">{"permissions":["notifications","menu-bar"]}</script>
+<style>
+/* layout: app header, segmented tabs (bottom bar on phones), viewer column beside a day column; calm clinical teal on mineral greys */
+:root{
+  --bg:#eef2f2;--card:#fff;--soft:#f4f7f7;--ink:#0f1b1d;--ink2:#526366;--line:#dbe4e4;
+  --acc:#0f766e;--accink:#fff;--accsoft:#dcf0ed;--good:#15803d;--warn:#7c4f04;--warnbg:#fdf1d3;--bad:#a82424;--badbg:#fce7e7;--stage:#e4ecee;
+  --shadow:0 1px 2px rgba(15,27,29,.05),0 8px 24px -12px rgba(15,27,29,.14);
+  --radius:18px;--font:Vazirmatn,Tahoma,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0b1112;--card:#131b1d;--soft:#182225;--ink:#edf4f4;--ink2:#9fb2b5;--line:#253235;
+  --acc:#3cc8b8;--accink:#04201d;--accsoft:#12332f;--good:#4ade80;--warn:#f4c869;--warnbg:#2f2610;--bad:#ff9090;--badbg:#341a1a;--stage:#1a2427;
+  --shadow:none;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0b1112;--card:#131b1d;--soft:#182225;--ink:#edf4f4;--ink2:#9fb2b5;--line:#253235;
+  --acc:#3cc8b8;--accink:#04201d;--accsoft:#12332f;--good:#4ade80;--warn:#f4c869;--warnbg:#2f2610;--bad:#ff9090;--badbg:#341a1a;--stage:#1a2427;
+  --shadow:none;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);line-height:1.75;font-size:15px;-webkit-font-smoothing:antialiased}
+main{max-width:1080px;margin:0 auto;padding:20px 16px 32px}
+h1,h2,h3{text-wrap:balance;line-height:1.45}
+h1{font-size:22px;font-weight:800;margin:0}h2{font-size:17px;font-weight:700;margin:0}h3{font-size:14px;font-weight:700;margin:14px 0 6px}
+p{margin:6px 0}.muted{color:var(--ink2);font-size:13px}
+a{color:var(--acc)}
+[hidden]{display:none!important}
+
+/* header */
+header{margin-bottom:16px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand svg{width:44px;height:44px;flex:none;border-radius:13px}
+.brand p{margin:0;font-size:12.5px;color:var(--ink2);line-height:1.5}
+header>p{max-width:68ch;margin:12px 0 10px}
+.badges{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.badges>span{border-radius:99px;padding:2px 12px;font-size:12.5px;line-height:1.9}
+#sync{background:var(--card);border:1px solid var(--line)}
+.lang{display:flex;gap:2px;direction:ltr;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:3px}
+.lang button{border:0;background:none;border-radius:99px;padding:2px 12px;font-size:12.5px;color:var(--ink2)}
+.lang button[aria-pressed="true"]{background:var(--accsoft);color:var(--ink);font-weight:700}
+
+/* controls */
+button,.btn{font:inherit;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:7px 15px;cursor:pointer;text-decoration:none;display:inline-block;transition:background-color .15s,border-color .15s,transform .1s}
+button:hover:not(:disabled),.btn:hover{border-color:var(--acc)}
+button:active:not(:disabled){transform:scale(.98)}
+button:disabled{opacity:.45;cursor:default}
+button.primary{background:var(--acc);border-color:var(--acc);color:var(--accink);font-weight:700}
+button.primary:hover:not(:disabled){filter:brightness(1.07)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input,select{font:inherit;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:5px 10px;max-width:100%}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--acc);padding:0;flex:none;vertical-align:middle}
+input[type=range]{width:100%;accent-color:var(--acc);direction:ltr;padding:0;border:0;background:none;height:28px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.seg{display:flex;gap:3px;background:var(--soft);border:1px solid var(--line);border-radius:13px;padding:3px}
+.seg button{flex:1;border:0;background:none;border-radius:10px;padding:4px 10px;font-size:13px;color:var(--ink2);white-space:nowrap}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--ink);font-weight:700;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+
+/* tabs */
+nav{display:flex;gap:4px;margin:0 0 16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px;box-shadow:var(--shadow)}
+nav button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;border:0;background:none;border-radius:12px;color:var(--ink2);padding:7px 8px;white-space:nowrap}
+nav button svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-selected="true"]{background:var(--accsoft);color:var(--ink);font-weight:700}
+
+/* surfaces */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px;min-width:0;box-shadow:var(--shadow)}
+.card>h2{margin-bottom:8px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.pill{background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:1px 12px;font-size:12.5px;color:var(--ink2);white-space:nowrap}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:14px;align-items:start}
+.side{min-width:0}
+
+/* viewer */
+.mode{margin-bottom:10px}
+#stage{position:relative;background:radial-gradient(120% 90% at 50% 20%,var(--card),var(--stage) 75%);border:1px solid var(--line);border-radius:14px;overflow:hidden;height:440px;touch-action:pan-y;cursor:grab}
+#stage:active{cursor:grabbing}
+#stage canvas{display:block}
+.views{position:absolute;top:10px;left:10px;display:flex;gap:2px;flex-wrap:wrap;max-width:calc(100% - 20px);z-index:1;background:color-mix(in srgb,var(--card) 82%,transparent);border:1px solid var(--line);border-radius:12px;padding:2px}
+.views button{border:0;background:none;border-radius:9px;padding:0 10px;font-size:12px}
+#zoom[aria-pressed="true"]{background:var(--accsoft)}
+#arch{position:absolute;top:52px;right:10px;background:color-mix(in srgb,var(--card) 82%,transparent);border:1px solid var(--line);border-radius:99px;padding:0 10px;font-size:12px}
+#arch:empty,#cue:empty{display:none}
+#cue{position:absolute;bottom:10px;right:10px;left:10px;text-align:center;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);border-radius:12px;padding:6px 10px;font-weight:700;font-size:14px}
+#loading{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:30px;color:var(--ink2)}
+.layers{margin-top:10px}.layers button{font-size:12.5px;padding:2px 12px;border-radius:99px}
+button[aria-pressed="true"].chip,.layers button[aria-pressed="true"]{background:var(--accsoft);border-color:var(--acc)}
+.legend{margin-top:8px;font-size:12px}
+.legend i,.chip i{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}.legend i{margin-inline:6px 2px}
+#video{position:absolute;inset:0;z-index:5;background:#152022;color:#f0f5f5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:22px;text-align:center;cursor:default;overflow:auto}
+#video[hidden]{display:none}
+#video.embed{justify-content:flex-start;gap:6px;padding:10px}
+#video.embed iframe{width:100%;flex:1;min-height:200px;border:0;border-radius:10px;background:#000}
+#video.embed [data-i18n="vSample"],#video.embed #vtitle{display:none}
+#video h3,#video p{margin:0;max-width:34em}
+#video .muted{color:#aebdc0}
+#vlink{background:#c4302b;color:#fff;text-decoration:none;font-weight:700;border-radius:99px;padding:10px 26px}
+
+/* session */
+.session{background:var(--soft);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:12px 0}
+#timer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+#big{font-size:38px;font-weight:800;min-width:2ch;line-height:1.2;font-variant-numeric:tabular-nums;color:var(--acc);text-align:center}
+#status{flex:1;min-width:0}
+.bar{height:6px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width .2s linear}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.actions .primary{flex:1 1 200px;font-size:16px;padding:10px 18px}
+
+/* explanations */
+details.sec{border-top:1px solid var(--line)}
+details.sec>summary{display:flex;justify-content:space-between;align-items:center;cursor:pointer;list-style:none;font-weight:700;padding:12px 2px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::after{content:"";width:8px;height:8px;border:solid var(--ink2);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .15s;margin-inline:8px 4px}
+details.sec[open]>summary::after{transform:rotate(225deg)}
+details.sec>.body{padding:0 2px 14px;max-width:68ch}
+details.sec:last-of-type>.body{padding-bottom:2px}
+ul,ol{padding-inline-start:20px;margin:6px 0}
+#how{list-style:none;padding:0;counter-reset:step}
+#how li{counter-increment:step;display:flex;gap:10px;margin-bottom:8px}
+#how li::before{content:counter(step);flex:none;width:24px;height:24px;margin-top:1px;border-radius:50%;background:var(--accsoft);display:grid;place-items:center;font-size:12px;font-weight:700}
+:root[lang="fa"] #how li::before{content:counter(step,persian)}
+.chip{font-size:13px;padding:3px 12px;display:flex;align-items:center;gap:7px;border-radius:99px}.chip small{color:var(--ink2);direction:ltr;font-size:11px}
+.note,.stop{border-radius:12px;padding:10px 14px;font-size:13px}
+.note{background:var(--warnbg);color:var(--warn)}
+.stop{background:var(--badbg);color:var(--bad)}
+
+/* day column */
+.dayline{margin-bottom:12px}
+.ex{display:flex;gap:10px;align-items:center;flex:1;min-width:0;text-align:start;padding:9px 12px}
+.ex.on{border-color:var(--acc);background:var(--accsoft)}
+.ex .tx{flex:1;min-width:0;font-weight:500;line-height:1.55}.ex small{display:block;color:var(--ink2);font-weight:400}
+.exrow{display:flex;gap:10px;align-items:center;margin-top:8px}
+.chk{width:30px;height:30px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;flex:none;font-weight:800;padding:0;background:var(--card)}
+.chk.done{background:var(--good);border-color:var(--good);color:var(--card)}
+#mode{width:100%;margin-bottom:8px}
+label.ck{display:flex;gap:10px;align-items:flex-start;margin:6px 0}
+label.ck input{margin-top:4px}
+
+/* safety gate */
+#gate{border-color:var(--acc)}
+#flags .ck{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer}
+
+/* progress */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 8px;text-align:center;font-size:12.5px;color:var(--ink2);box-shadow:var(--shadow);line-height:1.5}
+.stat b{display:block;font-size:32px;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.4}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;max-width:420px;margin-top:8px}
+.cal div{aspect-ratio:1;border-radius:10px;border:1px solid var(--line);display:grid;place-items:center;font-size:12px;font-variant-numeric:tabular-nums}
+.cal .l1{background:color-mix(in srgb,var(--acc) 25%,var(--card))}
+.cal .l2{background:color-mix(in srgb,var(--acc) 55%,var(--card))}
+.cal .l3{background:var(--acc);color:var(--accink);font-weight:700}
+.cal .today{outline:2px solid var(--ink);outline-offset:1px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{border-bottom:1px solid var(--line);padding:6px;text-align:start;vertical-align:top}
+.scroll{overflow-x:auto}
+
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);padding:3px 8px;border-radius:8px;font-size:12px;display:none;z-index:9}
+#toast{position:fixed;bottom:16px;right:14px;left:14px;max-width:460px;margin:auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:12px 16px;display:none;z-index:12}
+pre{white-space:pre-wrap;font:12px/1.8 var(--font);background:var(--soft);border:1px solid var(--line);padding:12px;border-radius:12px;max-height:260px;overflow:auto}
+footer{margin-top:10px;font-size:12px}
+section[data-p="remind"],section[data-p="safety"]{max-width:760px;margin-inline:auto}
+@media(min-width:821px){section[data-p="progress"]{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;align-items:start}section[data-p="progress"]>*{margin:0!important}section[data-p="progress"]>.stats{grid-column:1/-1}}
+
+@media(max-width:820px){
+  .grid{grid-template-columns:minmax(0,1fr)}
+  /* on a phone today's list comes before the viewer */
+  .side{display:contents}
+  .side .plan{order:-1;margin-bottom:0}
+}
+@media(max-width:640px){
+  main{padding:14px 16px calc(92px + env(safe-area-inset-bottom))}
+  nav{position:fixed;z-index:10;bottom:0;left:0;right:0;margin:0;border-radius:18px 18px 0 0;border-width:1px 0 0;padding:6px 8px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px -12px rgba(0,0,0,.35)}
+  nav button{flex-direction:column;gap:2px;font-size:11.5px;padding:5px 2px}
+  .card{padding:14px}
+  #stage{height:380px}
+  #toast{bottom:84px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="top"><div class="brand"><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="13" fill="#0f766e"/><g fill="#fff"><rect x="19" y="7" width="12" height="5.5" rx="2.7" transform="rotate(12 25 9.7)"/><rect x="21.5" y="14.5" width="12" height="5.5" rx="2.7" transform="rotate(4 27.5 17)"/><rect x="20" y="22" width="12" height="5.5" rx="2.7" transform="rotate(-12 26 24.7)"/><rect x="16.5" y="29.2" width="12" height="5.5" rx="2.7" transform="rotate(-20 22.5 32)"/></g><rect x="15" y="36.5" width="13" height="5.5" rx="2.7" fill="#f4c869" transform="rotate(-6 21.5 39)"/></svg><div><h1 data-i18n="h1">کمریار</h1><p data-i18n="tagline">همراه کمرِ پشت‌میزنشین‌ها</p></div></div><div class="lang" role="group" aria-label="زبان / Language"><button data-lang="fa" lang="fa">فارسی</button><button data-lang="en" lang="en">English</button></div></div>
+    <p class="muted" data-i18n="subtitle">تمرین روزانه برای گودی کمر، مخصوص کسانی که ساعت‌ها پشت میز می‌نشینند: حدود ۸ تا ۱۱ دقیقه، روی زمین و بدون وسیله.</p>
+    <div class="badges"><span class="note" id="reviewBadge">بازبینی فیزیوتراپیست: انجام نشده</span><span class="muted" id="sync">در حال آماده‌سازی…</span></div>
+  </header>
+
+  <section class="card" id="gate" hidden>
+    <h2 data-i18n="gateH">قبل از اولین جلسه: غربالگری ایمنی</h2>
+    <p data-i18n="gateP">اگر هر کدام از این موارد را داری، علامت بزن:</p>
+    <div id="flags"></div>
+    <div class="stop" id="gateStop" hidden data-i18n="gateStop">با این شرایط، اول باید پزشک یا فیزیوتراپیست تو را ببیند. بی‌اختیاری ادرار/مدفوع، بی‌حسی ناحیه‌ی زین یا ضعف پیش‌رونده‌ی پا <b>اورژانس</b> است.</div>
+    <label class="ck" id="cleared" hidden><input type="checkbox" id="clearedBox"><span data-i18n="cleared">پزشک/فیزیوتراپیست من را دیده و این تمرین‌ها را مجاز دانسته است.</span></label>
+    <p><button class="primary" id="gateOk">هیچ‌کدام را ندارم، شروع کنیم</button></p>
+  </section>
+
+  <nav role="tablist" id="tabs">
+    <button role="tab" data-t="today"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.500z"/></svg><span data-i18n="tab_today">امروز</span></button>
+    <button role="tab" data-t="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20v-7M12 20V5M19 20v-10"/></svg><span data-i18n="tab_progress">پیشرفت</span></button>
+    <button role="tab" data-t="remind"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.500 2h-15zM10 21h4"/></svg><span data-i18n="tab_remind">یادآور</span></button>
+    <button role="tab" data-t="safety"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 5-3.500 8.500-7 10-3.500-1.500-7-5-7-10V6zM9 12l2 2 4-4"/></svg><span data-i18n="tab_safety">ایمنی و شواهد</span></button>
+  </nav>
+
+  <section data-p="today">
+    <div class="grid">
+      <div class="card">
+        <div class="head"><h2 id="exTitle"></h2><span class="pill" id="exDose"></span></div>
+        <div class="seg mode" role="group" data-i18n-aria="modeAria"><button data-mode="3d" aria-pressed="true" data-i18n="mode3d">مدل سه‌بعدی ما</button><button data-mode="video" aria-pressed="false" data-i18n="modeVideo">ویدیوی واقعی (یوتیوب)</button></div>
+        <div id="stage" data-i18n-aria="stageAria">
+          <div class="views"><button data-v="0,.12" data-i18n="vSide">کنار</button><button data-v="0.7,.35" data-i18n="vQuarter">سه‌رخ</button><button data-v="0,1.45" data-i18n="vTop">بالا</button><button id="zoom" aria-pressed="false" data-i18n="vZoom">نمای کمر و لگن</button></div>
+          <span id="arch"></span>
+          <div id="loading">در حال بارگذاری مدل آناتومی…</div>
+          <div id="cue"></div>
+          <div id="video" hidden>
+            <p class="muted" data-i18n="vSample">نمونه‌ی ویدیویی همین حرکت</p>
+            <h3 id="vtitle" dir="ltr"></h3>
+            <p id="vby" class="muted" dir="ltr"></p>
+            <a id="vlink" target="_blank" rel="noopener" data-i18n="vLink">▶ تماشا در یوتیوب</a>
+            <p class="muted" data-i18n="vNote">ویدیو در تب جدا باز می‌شود (claude.ai اجازه‌ی پخش یوتیوب داخل صفحه را نمی‌دهد). ویدیوی بیرونی است و این برنامه را تأیید نمی‌کند؛ ممکن است جزئیاتش کمی فرق داشته باشد.</p>
+          </div>
+        </div>
+        <div class="row layers"><button data-layer="focus" aria-pressed="true" data-i18n="layFocus">عضلات درگیر</button><button data-layer="all" aria-pressed="false" data-i18n="layAll">همه‌ی عضلات</button><button data-layer="bones" aria-pressed="false" data-i18n="layBones">فقط اسکلت</button><button id="hq">جزئیات: سبک</button></div>
+        <p class="muted legend" data-i18n="legend"><i style="background:rgb(232,72,40)"></i>نقش اصلی <i style="background:rgb(240,165,20)"></i>کمکی / نگه‌دارنده <i style="background:rgb(86,110,235)"></i>کشش — مهره‌های کمری: سبز خنثی/صاف، زرد قوس‌دار</p>
+        <div class="session">
+          <div id="timer"><span id="big">۰</span><span id="status" class="muted">آماده</span></div>
+          <div class="bar"><i id="prog"></i></div>
+          <div class="actions"><button class="primary" id="start">شروع هدایت‌شده</button><button id="skip" data-i18n="next_ex">حرکت بعدی</button><button id="sound" aria-pressed="true">صدا: روشن</button></div>
+        </div>
+        <details class="sec" open><summary><span data-i18n="howH">چطور انجام بدهم</span></summary>
+          <div class="body"><ol id="how"></ol><p class="note" id="mistake"></p></div></details>
+        <details class="sec" open><summary><span data-i18n="musclesH">کدام عضله‌ها؟ (برای دیدن جداگانه، روی هر کدام بزن)</span></summary>
+          <div class="body"><div class="row" id="chips"></div><p class="muted" data-i18n="roleNote">دسته‌بندی نقش عضله‌ها برداشت ما از کارکرد عمومی آناتومی است. مطالعه‌های زیر فقط بخشی از این عضله‌ها را اندازه گرفته‌اند.</p></div></details>
+        <details class="sec"><summary><span data-i18n="whyH">چرا مؤثر است</span></summary>
+          <div class="body"><p id="why"></p><h3 data-i18n="longH">در بلندمدت</h3><p id="long"></p><p class="note" id="ev"></p><ul class="muted" id="srcs"></ul></div></details>
+        <details class="sec"><summary><span data-i18n="timelineH">زمان‌بندی تغییرات بدن</span></summary>
+          <div class="body"><ul id="timeline"></ul></div></details>
+      </div>
+      <div class="side">
+        <div class="card plan">
+          <div class="head"><h2 data-i18n="planH">برنامه‌ی امروز</h2><span class="pill" id="count"></span></div>
+          <div class="bar dayline"><i id="dayProg"></i></div>
+          <div><select id="mode" data-i18n-aria="planAria"><option value="full" data-i18n="optFull">کامل (حدود ۸ دقیقه؛ با حرکت اختیاری ۱۱)</option><option value="quick" data-i18n="optQuick">سریع: یک ست (حدود ۵ دقیقه)</option></select><span class="muted" id="week"></span></div>
+          <div id="list"></div>
+        </div>
+        <div class="card">
+          <h2><span data-i18n="painH">درد کمر امروز:</span> <span id="painVal"></span></h2>
+          <input type="range" min="0" max="10" step="1" id="pain" data-i18n-aria="painAria">
+          <p class="muted" data-i18n="painNote">۰ = بدون درد. اگر حین تمرین درد بیشتر شد یا بعدش ماند، دامنه را کم کن یا متوقف شو و با متخصص مشورت کن.</p>
+          <p class="stop" data-i18n="painStop">اگر درد تیرکشنده به پا، گزگز، بی‌حسی یا ضعف حس کردی، فوراً متوقف شو.</p>
+        </div>
+        <div class="card">
+          <h2 data-i18n="breakH">استراحت پشت میز (۱ دقیقه)</h2>
+          <p class="muted" data-i18n="breakP">هر ۳۰ تا ۴۵ دقیقه بلند شو. یک پا را یک قدم عقب بگذار، باسنِ همان پا را سفت کن و لگن را زیر بده: ۵ بار برای هر طرف.</p>
+          <div class="row"><button id="showBreak" data-i18n="showBreak">نمایش حرکت</button><button id="logBreak" data-i18n="logBreak">یک استراحت انجام دادم</button><span id="breaks" class="muted"></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section data-p="progress" hidden>
+    <div class="stats">
+      <div class="stat"><b id="sStreak">۰</b><span data-i18n="statStreak">روز پشت‌سرهم</span></div>
+      <div class="stat"><b id="sWeek">۰</b><span data-i18n="statWeek">روز کامل در ۷ روز اخیر</span></div>
+      <div class="stat"><b id="sBreaks">۰</b><span data-i18n="statBreaks">استراحت امروز</span></div>
+    </div>
+    <div class="card" style="margin-top:12px"><h2 data-i18n="calH">۲۸ روز اخیر</h2><div class="cal" id="cal"></div><p class="muted" data-i18n="calNote">رنگ پررنگ‌تر یعنی حرکت‌های بیشتر و پررنگ‌ترین یعنی برنامه‌ی کامل. قدیمی‌ترین روز اولِ ردیف بالاست.</p></div>
+    <div class="card"><h2 data-i18n="trendH">روند درد (۰ تا ۱۰)</h2><div id="chart"></div>
+      <details><summary class="muted" data-i18n="tableH">جدول داده‌ها</summary><div class="scroll"><table id="painTable"></table></div></details>
+    </div>
+  </section>
+
+  <section data-p="remind" hidden>
+    <div class="card"><h2 data-i18n="r1H">۱. یادآور تقویم (مطمئن‌ترین روش)</h2>
+      <p data-i18n="r1P">فایل تقویم را اضافه کن تا گوشی یا کامپیوترت حتی وقتی این صفحه بسته است خبرت کند.</p>
+      <div class="row"><label><span data-i18n="timeLbl">ساعت تمرین</span> <input type="time" id="tDaily" value="09:30"></label><label><input type="checkbox" id="icsBreaks" checked> <span id="icsBreaksTxt"></span></label></div>
+      <label class="ck"><input type="checkbox" id="irWeek" checked><span data-i18n="irWeek">هفته‌ی کاری من شنبه تا چهارشنبه است</span></label>
+      <div class="row" style="margin-top:8px"><button class="primary" id="ics" data-i18n="icsBtn">دانلود فایل تقویم (.ics)</button><button id="icsCopy" data-i18n="icsCopy">کپی متن فایل</button><a class="btn" id="gcal" target="_blank" rel="noopener" data-i18n="gcal">افزودن تمرین به Google Calendar</a></div>
+      <pre id="icsOut" hidden></pre>
+    </div>
+    <div class="card"><h2 data-i18n="r2H">۲. اعلان دسکتاپ (اپ Claude)</h2>
+      <p id="deskMsg" class="muted"></p>
+      <div class="row"><button id="deskInstall" hidden data-i18n="deskInstall">نصب به‌عنوان اپ</button><button id="deskTest" hidden data-i18n="deskTest">آزمایش اعلان</button></div>
+    </div>
+    <div class="card"><h2 data-i18n="r3H">۳. تایمر داخل صفحه</h2>
+      <p class="muted" data-i18n="r3P">تا وقتی صفحه باز است، بعد از هر بازه با صدا و پیام خبرت می‌کند (در اپ نصب‌شده، اعلان سیستم هم می‌فرستد).</p>
+      <div class="row"><label><span data-i18n="every">هر</span> <select id="every"><option value="30"></option><option value="45" selected></option><option value="60"></option></select> <span data-i18n="minutes">دقیقه</span></label><button id="breakTimer">روشن کردن</button><span id="next" class="muted"></span></div>
+    </div>
+  </section>
+
+  <section data-p="safety" hidden>
+    <div class="card"><h2 data-i18n="evH">شواهد چه می‌گویند (صادقانه)</h2>
+      <ul data-i18n="evList">
+        <li>گودی کمر تا حدی <b>طبیعی</b> است. یک مرور نظام‌مند تفاوتی در زاویه‌ی قوس بین افراد با و بدون کمردرد پیدا نکرد (<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4096432" target="_blank" rel="noopener">Laird 2014</a>). مرور دیگری کمردرد دیسکی را با <i>کاهش</i> قوس مرتبط دید (<a href="https://pubmed.ncbi.nlm.nih.gov/28476690/" target="_blank" rel="noopener">Chun 2017</a>).</li>
+        <li>اثر تمرین بر خودِ زاویه‌ی قوس قطعی نیست: یک متاآنالیز اثر روشنی ندید (<a href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0216180" target="_blank" rel="noopener">۲۰۱۹</a>) و دیگری اثر متوسط گزارش کرد (<a href="https://mdpi.com/1660-4601/19/8/4906/htm" target="_blank" rel="noopener">۲۰۲۲</a>).</li>
+        <li>کارآزمایی‌های کوچک ۸ هفته‌ای کاهش قوس و تقویت عضلات تنه را گزارش کرده‌اند (<a href="https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0337804" target="_blank" rel="noopener">نمونه، ۳۰ زن</a>).</li>
+        <li>شکستن نشستن طولانی با وقفه‌های کوتاه می‌تواند ناراحتی کمر را کم کند؛ بازه‌ی ۳۰ دقیقه رایج است ولی «بهترین عدد» ثابت نشده (<a href="https://pubmed.ncbi.nlm.nih.gov/26674405/" target="_blank" rel="noopener">مطالعه‌ی آزمایشگاهی</a>).</li>
+      </ul>
+      <p data-i18n="evGoal">پس هدف این برنامه «صاف کردن کمر» نیست؛ قوی‌تر شدن شکم و باسن، نرم شدن جلوی ران و راحت‌تر نشستن است. تعداد ست و تکرارها مقادیر رایج تمرین‌درمانی‌اند، نه نسخه‌ی اثبات‌شده.</p>
+    </div>
+    <div class="card"><h2 data-i18n="seeH">کِی باید به متخصص مراجعه کنی</h2>
+      <ul data-i18n="seeList"><li>بی‌اختیاری، بی‌حسی ناحیه‌ی زین یا ضعف پیش‌رونده‌ی پا: اورژانس.</li><li>تب، کاهش وزن بی‌دلیل، سابقه‌ی سرطان، درد بعد از ضربه، درد شبانه یا در حال استراحت.</li><li>دردی که بیش از چند هفته بماند یا با تمرین بدتر شود.</li><li>بارداری، اسپوندیلولیستزی، دیسک همراه با درد پا، جراحی اخیر یا پوکی استخوان: قبل از شروع مشورت کن.</li></ul>
+      <p><button id="redo" data-i18n="redo">تکرار غربالگری</button></p>
+    </div>
+    <div class="card"><h2 data-i18n="revH">برگه‌ی بازبینی برای فیزیوتراپیست</h2>
+      <p data-i18n="revP">این برنامه را <b>هیچ فیزیوتراپیستی تأیید نکرده است</b>. برگه را برای متخصص خودت بفرست تا حرکت‌ها را برای بدن تو تأیید یا اصلاح کند.</p>
+      <pre id="sheet"></pre>
+      <div class="row"><button id="copySheet" data-i18n="copySheet">کپی برگه</button><button id="dlSheet" data-i18n="dlSheet">دانلود متن</button></div>
+      <h3 data-i18n="resH">ثبت نتیجه‌ی بازبینی</h3>
+      <div class="row"><input id="rName" data-i18n-ph="rName" maxlength="60"><input id="rDate" type="date" data-i18n-aria="rDate"><button id="rSave" data-i18n="rSave">ثبت</button><button id="rClear" data-i18n="rClear">پاک کردن</button></div>
+    </div>
+  </section>
+  <footer class="muted">
+    <p data-i18n="attr">مدل آناتومی: <a href="https://github.com/Z-Anatomy/Models-of-human-anatomy" target="_blank" rel="noopener">Z-Anatomy</a> (Gauthier Kervyn، Marcin Zielinski، Lluis Vinent، Kousaku Okubo) بر پایه‌ی <a href="https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html" target="_blank" rel="noopener">BodyParts3D</a>، The Database Center for Life Science؛ نسخه‌ی سبک‌شده از <a href="https://github.com/lebenegames/anatomy-yoga-model" target="_blank" rel="noopener">lebenegames</a>. مجوز <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a>. تغییر ما: اتصال مدل به مفصل‌ها، رنگ‌آمیزی و متحرک‌سازی؛ این تغییرات هم با همین مجوز است.</p>
+    <p data-i18n="approx">جای استخوان‌ها و عضلات در حالت ایستاده از اطلس است. تغییر شکل هنگام حرکت تقریبی و آموزشی است، نه شبیه‌سازی بیومکانیکی.</p>
+  </footer>
+</main>
+<div id="tip"></div><div id="toast" role="status"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/libs/meshopt_decoder.js"></script>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+/* ---------- language: every visible string exists as a Persian / English pair ---------- */
+let LANG='fa';try{if(localStorage.getItem('lordosis.lang')==='en')LANG='en'}catch(e){}
+const T=(f,e)=>LANG==='en'?e:f;                  // pick now
+const tr=(f,e)=>({toString:()=>T(f,e)});         // pick when it is shown (data defined at load)
+const fa=n=>LANG==='en'?String(n):new Intl.NumberFormat('fa-IR',{useGrouping:false}).format(n);
+const locale=()=>T('fa-IR','en-GB');
+/* true inside claude.ai; false when this file is served from an ordinary web host such as GitHub Pages */
+const HOSTED=!!(window.claude&&window.claude.use);
+
+/* ---------- poses (side view: x = forward/back, y = up, z = left/right) ---------- */
+/* P pelvis, th/lu spine angle (deg, 90 = up), hd head angle, arch = lumbar curve toward belly, tilt = pelvis rotation */
+const Z=.11, SZ=.2;
+const supine={P:[0,.12],a:180,hd:180,arch:.07,tilt:14,
+ LR:{a:[.55,.07],k:[0,1]},LL:{a:[.55,.07],k:[0,1]},AR:{h:[.03,.035],e:[0,.25],z:.3,p:170},AL:{h:[.03,.035],e:[0,.25],z:.3,p:170}};
+const mod=(base,o)=>Object.assign({},base,o);
+const stretch={P:[-.05,.50],a:90,hd:90,arch:.06,tilt:14,
+ LR:{knee:[-.08,.07],ankle:[-.50,.07]},LL:{a:[.42,.07],k:[1,1]},AR:{h:[.02,.55],e:[-1,0],z:.2,p:90,hang:1},AL:{h:[.02,.55],e:[-1,0],z:.2,p:90,hang:1}};
+const table={P:[0,.12],a:180,hd:180,arch:0,tilt:-4,
+ LR:{a:[.42,.54],k:[-1,1]},LL:{a:[.42,.54],k:[-1,1]},AR:{h:[-.55,.67],e:[-1,0],z:.2,p:90},AL:{h:[-.55,.67],e:[-1,0],z:.2,p:90}};
+const quad={P:[-.25,.50],a:10,hd:8,arch:.012,tilt:0,
+ LR:{a:[-.67,.07],k:[1,-1]},LL:{a:[-.67,.07],k:[1,-1]},AR:{h:[.30,.05],e:[-1,0],z:.2,p:175},AL:{h:[.30,.05],e:[-1,0],z:.2,p:175}};
+const stand={P:[0,.86],a:90,hd:90,arch:.065,tilt:14,
+ LR:{a:[-.3,.07],k:[1,0]},LL:{a:[.26,.07],k:[1,0]},AR:{h:[.03,.9],e:[-1,0],z:.22,p:90,hang:1},AL:{h:[.03,.9],e:[-1,0],z:.22,p:90,hang:1}};
+
+const EX=[
+ {id:'tilt',name:tr('تیلت لگن خوابیده','Lying pelvic tilt'),sets:1,reps:10,target:['abs'],
+  frames:[[supine,2,tr('رها کن؛ کمر کمی از زمین فاصله دارد',"Relax; a small gap under your lower back")],[mod(supine,{arch:-.008,tilt:-10}),5,tr('شکم سفت؛ کمر را به زمین بچسبان و نگه دار',"Brace your abs, press your lower back down and hold")]],
+  how:[tr('به پشت بخواب، زانوها خم و کف پاها روی زمین.',"Lie on your back, knees bent, feet flat on the floor."),tr('شکم را آرام سفت کن و لگن را بچرخان تا گودی کمر به زمین برسد.',"Gently tighten your abs and roll your pelvis until the hollow of your back meets the floor."),tr('۵ ثانیه نگه دار و نفست را حبس نکن، بعد رها کن.',"Hold for 5 seconds without holding your breath, then release.")],
+  miss:tr('اشتباه رایج: فشار دادن با پاها و بلند کردن باسن. این حرکت کوچک است.',"Common mistake: pushing with your feet and lifting your hips. The movement is small.")},
+ {id:'hip',name:tr('کشش خم‌کننده‌ی ران (نیم‌زانو)','Half-kneeling hip flexor stretch'),sets:2,reps:1,hold:30,sides:true,target:['hipflex'],
+  frames:[[stretch,3,tr('باسنِ پای عقب را سفت کن و لگن را زیر بده',"Squeeze the back-leg glute and tuck your pelvis under")],[mod(stretch,{P:[.08,.47],arch:-.004,tilt:-10,AR:{h:[.15,.52],e:[-1,0],z:.2,p:90,hang:1},AL:{h:[.15,.52],e:[-1,0],z:.2,p:90,hang:1}}),3,tr('کمی جلو برو؛ کشش باید جلوی رانِ عقب باشد، نه در کمر',"Shift forward a little; feel it at the front of the back hip, not in your back")]],
+  how:[tr('یک زانو روی زمین (زیرش بالشتک بگذار) و پای دیگر جلو.',"One knee on the floor (put a cushion under it), the other foot in front."),tr('اول لگن را زیر بده (دنبالچه به پایین)، بعد کمی به جلو برو.',"First tuck your pelvis (tailbone down), then shift slightly forward."),tr('۳۰ ثانیه نگه دار، بعد طرف دیگر. برای حفظ تعادل از دیوار کمک بگیر.',"Hold 30 seconds, then switch sides. Use a wall for balance.")],
+  miss:tr('اشتباه رایج: قوس دادن کمر برای جلوتر رفتن. اگر کمرت قوس برداشت، کمی برگرد.',"Common mistake: arching your back to go further. If it arches, ease back.")},
+ {id:'bridge',name:tr('پل باسن','Glute bridge'),sets:2,reps:10,target:['glute'],
+  frames:[[mod(supine,{arch:.02,tilt:0}),2,tr('کمر صاف، آماده',"Back flat, get ready")],[mod(supine,{P:[-.064,.37],a:208,arch:0,tilt:-10}),3,tr('باسن را سفت کن، بالا ببر و ۳ ثانیه بالا بمان',"Squeeze your glutes, lift, and stay up for 3 seconds")]],
+  how:[tr('به پشت بخواب، زانوها خم و پاها به عرض لگن.',"Lie on your back, knees bent, feet hip-width apart."),tr('اول لگن را تیلت بده، بعد با فشار پاشنه‌ها باسن را بالا ببر تا از شانه تا زانو یک خط شود.',"Tilt your pelvis first, then push through your heels and lift until shoulders to knees form one line."),tr('۳ ثانیه نگه دار و آرام، مهره به مهره، پایین بیا.',"Hold 3 seconds, then lower slowly, one vertebra at a time.")],
+  miss:tr('اشتباه رایج: زیادی بالا رفتن و قوس دادن کمر. اگر پشت رانت می‌گیرد، پاشنه‌ها را کمی به باسن نزدیک‌تر کن.',"Common mistake: lifting too high and arching. If your hamstrings cramp, bring your heels a little closer.")},
+ {id:'bug',name:tr('دد باگ (Dead bug)','Dead bug'),sets:2,reps:12,alt:true,target:['abs'],
+  frames:[[table,1.5,tr('کمر چسبیده به زمین؛ بازدم',"Back on the floor; breathe out")],
+    [mod(table,{AR:{h:[-1.1,.17],e:[0,1],z:.2,p:90},LL:{a:[.83,.24],k:[0,1]}}),3,tr('دست و پای مخالف را دور کن؛ کمر از زمین جدا نشود',"Reach the opposite arm and leg away; keep your back down")],
+    [table,1.5,tr('برگرد؛ دم',"Return; breathe in")],
+    [mod(table,{AL:{h:[-1.1,.17],e:[0,1],z:.2,p:90},LR:{a:[.83,.24],k:[0,1]}}),3,tr('طرف دیگر؛ کمر چسبیده به زمین',"Other side; back stays down")]],
+  how:[tr('به پشت بخواب؛ دست‌ها رو به سقف، ران‌ها عمود و ساق‌ها موازی زمین.',"On your back: arms to the ceiling, thighs upright, shins level with the floor."),tr('کمر را به زمین بچسبان و دست و پای مخالف را آرام دور کن.',"Press your lower back down and slowly reach the opposite arm and leg away."),tr('برگرد و طرف دیگر را انجام بده. ۱۲ تکرار یعنی ۶ تا برای هر طرف.',"Come back and switch. 12 reps means 6 on each side.")],
+  miss:tr('اگر کمرت از زمین جدا می‌شود، پا را کمتر پایین ببر یا فقط پاشنه را به زمین بزن.',"If your back lifts, lower the leg less, or just tap your heel down.")},
+ {id:'bird',optional:true,name:tr('برد داگ (Bird dog)، اختیاری','Bird dog (optional)'),sets:2,reps:12,alt:true,target:['glute','abs'],
+  frames:[[quad,1.5,tr('چهاردست‌وپا، کمر خنثی',"On all fours, back neutral")],
+    [mod(quad,{LR:{a:[-1.085,.54],k:[0,-1]},AL:{h:[.83,.64],e:[0,-1],z:.2,p:90}}),4,tr('دست و پای مخالف هم‌سطح تنه؛ لگن نچرخد',"Opposite arm and leg level with your trunk; hips stay square")],
+    [quad,1.5,tr('آرام برگرد',"Return slowly")],
+    [mod(quad,{LL:{a:[-1.085,.54],k:[0,-1]},AR:{h:[.83,.64],e:[0,-1],z:.2,p:90}}),4,tr('طرف دیگر',"Other side")]],
+  how:[tr('دست‌ها زیر شانه‌ها و زانوها زیر لگن.',"Hands under shoulders, knees under hips."),tr('شکم را کمی سفت کن و دست و پای مخالف را بلند کن، نه بالاتر از تنه.',"Brace lightly and raise the opposite arm and leg, no higher than your trunk."),tr('۳ ثانیه نگه دار. ۱۲ تکرار یعنی ۶ تا برای هر طرف.',"Hold 3 seconds. 12 reps means 6 on each side.")],
+  miss:tr('اشتباه رایج: زیادی بالا بردن پا و گود شدن کمر. تصور کن یک لیوان آب روی کمرت است.',"Common mistake: lifting the leg too high and letting your back sag. Imagine a glass of water on it.")}
+];
+const BREAK={id:'break',name:tr('استراحت ایستاده پشت میز','Standing desk break'),sets:1,reps:5,target:['glute','hipflex'],
+ frames:[[stand,2,tr('رها',"Relax")],[mod(stand,{P:[.02,.84],arch:-.004,tilt:-10}),4,tr('باسن را سفت کن و لگن را زیر بده تا جلوی رانِ عقب کشیده شود',"Squeeze the glute, tuck under, and feel the front of the back hip stretch")]],
+ how:[tr('بایست و یک پا را یک قدم عقب بگذار.',"Stand and step one foot back."),tr('باسنِ پای عقب را سفت کن و لگن را زیر بده.',"Squeeze the back-leg glute and tuck your pelvis under."),tr('۵ بار انجام بده، بعد پاها را عوض کن.',"Do 5 reps, then swap legs.")],miss:tr('کمرت را قوس نده؛ حرکت از لگن است.',"Don't arch your back; the movement comes from the pelvis.")};
+
+
+/* ---------- which muscle does what, and why it matters over weeks ---------- */
+const m=(fa,en,re,role,back)=>({fa,en,re,role,back});
+const RA=r=>m('راست شکمی','Rectus abdominis',/Rectus abdominis/,r);
+const EO=r=>m('مایل خارجی شکم','External oblique',/External abdominal oblique/,r);
+const IO=r=>m('مایل داخلی شکم','Internal oblique',/Internal abdominal oblique/,r);
+const TA=r=>m('عرضی شکم','Transversus abdominis',/Transversus abdominis/,r);
+const GM=r=>m('سرینی بزرگ (باسن)','Gluteus maximus',/Gluteus maximus/,r);
+const HS=r=>m('همسترینگ (پشت ران)','Hamstrings',/Semimembranosus|Semitendinosus|Long head of biceps femoris/,r);
+const MF=r=>m('مولتی‌فیدوس کمری','Multifidus lumborum',/Multifidus lumborum/,r);
+const ES=r=>m('راست‌کننده‌ی ستون فقرات','Longissimus / Iliocostalis',/Longissimus thoracis|Iliocostalis (lumborum|thoracis)/,r);
+const HIPFLEX=[m('سوئز بزرگ','Psoas major',/Psoas major/,'T',true),m('خاصره‌ای','Iliacus',/Iliacus/,'T',true),
+  m('راست رانی','Rectus femoris',/Rectus femoris/,'T',true),m('خیاطه','Sartorius',/Sartorius/,'T',true),m('سرینی بزرگ پای عقب','Gluteus maximus',/Gluteus maximus/,'H',true)];
+const L=(t,u)=>({t,u});
+const SRC={
+  ppt:L(tr('EMG تیلت لگن در برابر Hollowing (۲۰۰۴)',"EMG of pelvic tilt vs. abdominal hollowing (2004)"),'https://pubmed.ncbi.nlm.nih.gov/15085209/'),
+  ppt17:L(tr('فعالیت عضلات حین تیلت فعال (۲۰۱۷)',"Muscle activity during active pelvic tilt (2017)"),'https://pubmed.ncbi.nlm.nih.gov/28289581/'),
+  str:L(tr('Weppler و Magnusson ۲۰۱۰: سازوکار کشش',"Weppler & Magnusson 2010: how stretching works"),'https://academic.oup.com/ptj/article/90/4/647/2888241'),
+  apt:L(tr('کشش فلکسور ران و تیلت لگن',"Hip flexor stretching and pelvic tilt"),'https://salford-repository.worktribe.com/output/1340135/comparison-of-pelvic-tilt-before-and-after-hip-flexor-stretching-in-healthy-adults'),
+  bridge:L(tr('مرور EMG تمرین‌های باسن',"Review of EMG in glute exercises"),'https://pmc.ncbi.nlm.nih.gov/articles/PMC3201064/table/T5'),
+  bug:L(tr('EMG تمرین‌های پایدارسازی، شامل Dying bug',"EMG of stabilisation exercises, including the dying bug"),'https://pubmed.ncbi.nlm.nih.gov/11689975/'),
+  bird:L(tr('EMG تمرین Bird dog ایستاده',"EMG of the standing bird dog"),'https://www.researchgate.net/publication/371648109_Electromyographic_and_Stabilometric_Analysis_of_the_Static_and_Dynamic_Standing_Bird_Dog_Exercise'),
+  brk:L(tr('وقفه‌ی نشستن و کمردرد',"Sitting breaks and back pain"),'https://pubmed.ncbi.nlm.nih.gov/26674405/'),
+  time:L(tr('روند سازگاری در ۶ هفته (۲۰۲۳)',"Adaptation over 6 weeks (2023)"),'https://link.springer.com/doi/10.1007/s00421-023-05201-8')
+};
+const WHY={
+ tilt:{muscles:[RA('S'),EO('S'),IO('S'),TA('H'),GM('H')],
+  why:tr('عضلات شکم لگن را از جلو بالا می‌کشند و باسن از پشت پایین می‌کشد. نتیجه، چرخش لگن به عقب و کم شدن قوس کمر است (مهره‌های کمر روی مدل صاف می‌شوند).',"The abdominals pull the front of the pelvis up while the glutes pull the back down. The pelvis rolls backwards and the lumbar curve reduces (watch the vertebrae straighten on the model)."),
+  long:tr('ارزش اصلی این حرکت یاد گرفتن کنترل لگن است تا در پل و Dead bug از آن استفاده کنی.',"Its main value is learning to control your pelvis, so you can use that in the bridge and dead bug."),
+  ev:tr('شواهد قوی نیست که تیلت لگن به‌تنهایی شکم را قوی کند؛ آن را تمرین کنترل حرکت بدان.',"There is no strong evidence that pelvic tilts alone strengthen the abdomen; treat them as movement-control practice."),src:['ppt','ppt17']},
+ hip:{muscles:HIPFLEX,
+  why:tr('سوئز از مهره‌های کمر و خاصره‌ای از داخل لگن به استخوان ران می‌روند. وقتی لگن را زیر می‌دهی و ران عقب می‌ماند، این عضلات (آبی) کشیده می‌شوند. باسنِ همان پا (زرد) لگن را نگه می‌دارد.',"The psoas runs from the lumbar spine, and the iliacus from inside the pelvis, to the thigh bone. When you tuck your pelvis while the thigh stays back, these muscles (blue) stretch. The glute on the same side (yellow) holds the pelvis."),
+  long:tr('طی چند هفته معمولاً کشش را راحت‌تر تحمل می‌کنی و دامنه‌ی حرکت بیشتر می‌شود. این بیشتر تغییر حس کشش است تا بلند شدن خود عضله.',"Over a few weeks you usually tolerate the stretch better and gain range. This is mostly a change in how the stretch feels, not a longer muscle."),
+  ev:tr('اثر روی تیلت لگن کوچک است: در یک مطالعه‌ی تک‌جلسه‌ای حدود ۱ درجه، بدون تغییر در قوس کمر.',"The effect on pelvic tilt is small: about 1 degree in a single-session study, with no change in the lumbar curve."),src:['str','apt']},
+ bridge:{muscles:[GM('S'),HS('S'),MF('H'),ES('H'),TA('H')],
+  why:tr('سرینی بزرگ ران را باز می‌کند و لگن را بالا می‌برد و همسترینگ کمکش می‌کند. منطق تمرین این است که باسنِ قوی‌تر به کنترل لگن کمک کند تا کمر کار اضافه نکشد.',"The gluteus maximus extends the hip and lifts the pelvis, with help from the hamstrings. The idea is that stronger glutes help control the pelvis, so your back does less extra work."),
+  long:tr('افزایش قدرت در هفته‌های اول بیشتر از بهتر شدن هماهنگی عصبی است. تغییر ساختار عضله دیرتر دیده می‌شود.',"Early strength gains come mostly from better nerve coordination. Changes in the muscle itself show up later."),
+  ev:tr('فعالیت باسن در پل ساده کم تا متوسط است؛ همسترینگ هم سهم زیادی دارد.',"Glute activity in a basic bridge is low to moderate; the hamstrings also do a large share."),src:['bridge','time']},
+ bug:{muscles:[RA('S'),EO('S'),IO('S'),TA('H')],
+  why:tr('وقتی دست و پا دور می‌شوند وزنشان می‌خواهد کمر را قوس بدهد. شکم باید ستون فقرات را ثابت نگه دارد؛ یعنی تمرینِ «ضدقوس».',"As the arm and leg reach away, their weight tries to arch your back. The abdomen has to hold the spine still: it is “anti-arch” training."),
+  long:tr('هدف بلندمدت، ثابت نگه داشتن بهتر لگن حین حرکت دست و پاست.',"The long-term goal is keeping your pelvis steadier while your arms and legs move."),
+  ev:tr('مطالعه‌ی EMG نشان داده عمدتاً عضلات شکم را درگیر می‌کند و با سخت‌تر شدن حرکت، فعالیت بیشتر می‌شود.',"An EMG study found it mainly works the abdominals, with more activity as the movement gets harder."),src:['bug','time']},
+ bird:{muscles:[GM('S'),MF('S'),ES('H'),EO('H'),IO('H'),TA('H'),m('دلتوئید','Deltoid',/deltoid/,'H')],
+  why:tr('باسنِ پای کشیده ران را باز می‌کند و عضلات کنار مهره‌ها همراه شکم نمی‌گذارند تنه بچرخد یا گود شود.',"The glute of the raised leg extends the hip, while the muscles beside the spine and the abdomen stop your trunk rotating or sagging."),
+  long:tr('هدف بلندمدت استقامت عضلات پشت و باسن است. شواهد مستقیمی برای اثرش بر راحتی نشستن پیدا نکردم.',"The long-term goal is endurance in the back and glutes. I found no direct evidence that it makes sitting more comfortable."),
+  ev:tr('داده‌ی EMG پیداشده از نسخه‌ی ایستاده‌ی این حرکت است، پس عددها را مستقیم به نسخه‌ی چهاردست‌وپا تعمیم نده.',"The EMG data found is for the standing version, so don't apply its numbers directly to the all-fours one."),src:['bird']},
+ break:{muscles:HIPFLEX,
+  why:tr('بعد از نشستن طولانی، جلوی ران (آبی) را باز و باسن (زرد) را فعال می‌کنی.',"After long sitting you open the front of the hip (blue) and wake up the glutes (yellow)."),
+  long:tr('عادتِ شکستن نشستن طولانی است، نه تمرین قدرتی.',"This is a habit for breaking up long sitting, not strength training."),ev:tr('وقفه‌های کوتاه با ناراحتی کمتر کمر همراه بوده‌اند.',"Short breaks have been associated with less back discomfort."),src:['brk']}
+};
+const TIMELINE=[[tr('هفته‌ی ۱–۴','Weeks 1–4'),tr('بیشتر سازگاری عصبی است: مغز عضله را بهتر فرا می‌خواند و حجم عضله تغییر محسوسی ندارد.','Mostly nerve adaptation: your brain recruits the muscle better; muscle size barely changes.')],
+  [tr('از حدود هفته‌ی ۶','From about week 6'),tr('تغییر ساختاری عضله قابل اندازه‌گیری می‌شود (در مطالعه‌هایی با بارِ بیشتر از وزن بدن).','Structural change in the muscle becomes measurable (in studies using loads above body weight).')]];
+[...EX,BREAK].forEach(e=>e.muscles=WHY[e.id].muscles);
+const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text)n.textContent=text;if(cls)n.className=cls;return n};
+function renderWhy(){
+  const ex=exNow(),w=WHY[ex.id];
+  const chip=(label,k)=>{const b=el('button',label,'chip');b.setAttribute('aria-pressed',solo===k);b.onclick=()=>{solo=solo===k?null:k;if(layer==='bones')setLayer('focus');renderWhy()};return b};
+  $('#chips').replaceChildren(...w.muscles.map((t,k)=>{const b=chip(T(t.fa,t.en),k);b.title=t.en;const d=el('i');d.style.background=`rgb(${ROLE[t.role]})`;b.prepend(d);if(LANG==='fa')b.append(el('small',t.en));return b}));
+  $('#why').textContent=w.why;$('#long').textContent=w.long;$('#ev').textContent=w.ev;
+  $('#srcs').replaceChildren(...w.src.map(k=>{const a=el('a',SRC[k].t);a.href=SRC[k].u;a.target='_blank';a.rel='noopener';const li=el('li');li.append(a);return li}));
+}
+/* external demonstrations; title and channel checked through YouTube oEmbed */
+const VIDEO={
+ tilt:['44D6Xc2Fkek','How to do a pelvic tilt lying down','Rehab My Patient'],
+ hip:['ZQXGUfGmgKc','Stretch The Hip Flexors Correctly','Dr. Kristie Ennis'],
+ bridge:['Xp33YgPZgns','Best Hip Exercise - The Glute Bridge','www.sportsinjuryclinic.net'],
+ bug:['o4GKiEoYClI','Dead Bug Exercise For Core Stability','Pursuit Physical Therapy'],
+ bird:['k2azbhhuKuM','Bird Dog Exercise','National Training Center - Clermont, FL'],
+ break:['5w_WRPqYZW4','Exercises to prevent back pain: standing hip flexor stretch','Ohio State Wexner Medical Center']};
+function renderVideo(){const [id,t,by]=VIDEO[exNow().id];$('#vtitle').textContent=t;$('#vby').textContent=by;$('#vlink').href='https://www.youtube.com/watch?v='+id;embedVideo()}
+/* outside claude.ai the player can sit in the page; it is created only while the video view is open */
+function embedVideo(){
+  if(HOSTED)return;
+  const box=$('#video'),[id,t]=VIDEO[exNow().id];let f=box.querySelector('iframe');
+  if(box.hidden){f&&f.remove();return}
+  if(f&&f.dataset.id===id)return;
+  f&&f.remove();f=document.createElement('iframe');f.dataset.id=id;f.title=t;f.src='https://www.youtube-nocookie.com/embed/'+id+'?rel=0';
+  f.allow='accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen';f.referrerPolicy='strict-origin-when-cross-origin';
+  box.classList.add('embed');box.prepend(f)}
+function setMode(v){$('#video').hidden=v!=='video';embedVideo();$$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===v))}
+$$('[data-mode]').forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+// keep drags on the video panel from rotating (and capturing) the 3D view
+$('#video').addEventListener('pointerdown',e=>e.stopPropagation());
+function setLayer(v){layer=v;$$('[data-layer]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.layer===v))}
+
+/* ---------- anatomical 3D: Z-Anatomy meshes rigged to the poses ---------- */
+let renderer,scene,camera,yaw=0,pitch=.12,zoom=false,layer='focus',solo=null,atlas=null,rig=null,quality='lite';
+let center=new THREE.Vector3(0,.4,0),backSide=0,colorKey='';
+const stage=$('#stage');
+const V=(x,y,z)=>new THREE.Vector3(x,y,z);
+const BONES=29;                       // pelvis, L5..L1, thorax, neck, head, then 6 limb segments per side
+const uB={value:Array.from({length:BONES},()=>new THREE.Matrix4())}, uArch={value:new THREE.Color(0x1fbf5a)};
+const VERT=`attribute vec2 aBone; attribute float aW; attribute vec4 aCol; attribute float aLum;
+uniform mat4 uB[${BONES}]; uniform vec3 uArch; varying vec3 vN; varying vec4 vC;
+void main(){ mat4 m=uB[int(aBone.x+.5)]*aW+uB[int(aBone.y+.5)]*(1.-aW);
+ vN=normalize(mat3(m)*normal); vC=aLum>.5?vec4(uArch,1.):aCol;
+ gl_Position=projectionMatrix*viewMatrix*m*vec4(position,1.); }`;
+const FRAG=`precision mediump float; uniform float uGhost; varying vec3 vN; varying vec4 vC;
+void main(){ if(vC.a<.01) discard; if(uGhost>.5 ? vC.a>.9 : vC.a<=.9) discard;
+ vec3 n=normalize(vN);
+ float l=.42+.3*(n.y*.5+.5)+.38*max(dot(n,normalize(vec3(.35,.6,.72))),0.);
+ gl_FragColor=vec4(vC.rgb*l,vC.a); }`;
+const material=ghost=>new THREE.ShaderMaterial({uniforms:{uB,uArch,uGhost:{value:ghost?1:0}},vertexShader:VERT,fragmentShader:FRAG,side:THREE.DoubleSide,transparent:ghost,depthWrite:!ghost});
+
+let loadMsg='';
+function msg(t){loadMsg=t;const el=$('#loading');el.textContent=t;el.hidden=!t}
+function init3D(){
+  try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){msg(tr('مرورگر تو نمایش سه‌بعدی ندارد؛ دستورالعمل متنی پایین کامل است.',"Your browser can't show 3D; the written instructions below are complete."));return}
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));stage.prepend(renderer.domElement);
+  scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(32,1,.05,50);
+  scene.add(new THREE.HemisphereLight(0xffffff,0x556070,1));
+  const mat=new THREE.Mesh(new THREE.BoxGeometry(2.5,.02,.8),new THREE.MeshLambertMaterial({color:0x7d8ca3}));mat.position.y=-.012;mat.name='mat';scene.add(mat);
+  new ResizeObserver(resize).observe(stage);resize();
+  let drag=null;
+  stage.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;drag=[e.clientX,e.clientY];stage.setPointerCapture(e.pointerId)});
+  stage.addEventListener('pointermove',e=>{if(!drag)return;yaw-=(e.clientX-drag[0])*.01;pitch=Math.max(-.25,Math.min(1.5,pitch+(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY]});
+  stage.addEventListener('pointerup',()=>drag=null);stage.addEventListener('pointercancel',()=>drag=null);
+  loadModel('lite');
+}
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;renderer.setSize(w,h);camera.aspect=w/h;camera.updateProjectionMatrix()}
+
+async function loadModel(q){
+  msg(tr('در حال بارگذاری مدل آناتومی…','Loading the anatomy model…'));
+  try{
+    const parts=atlas?atlas.parts:(await (await fetch('parts.json')).json()).parts;
+    const loader=new THREE.GLTFLoader();loader.setMeshoptDecoder(MeshoptDecoder);
+    const res=await fetch(`body-${q}.b64.txt`);if(!res.ok)throw new Error('model '+res.status);
+    const bin=atob((await res.text()).replace(/\s/g,'')),buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);
+    const gltf=await new Promise((ok,no)=>loader.parse(buf.buffer,'',ok,no));
+    gltf.scene.updateMatrixWorld(true);
+    const meshes=['muscles','bones'].map(n=>bake(gltf.scene.getObjectByName(n),parts));
+    atlas={parts,meshes};quality=q;
+    if(!rig)rig=measure(atlas);
+    meshes.forEach(m=>{skin(m,atlas,rig);
+      m.objs=[false,true].map(g=>{const o=new THREE.Mesh(m.geo,material(g));o.frustumCulled=false;o.renderOrder=g?2:1;return o})});
+    scene.children.filter(o=>o.userData.body).forEach(o=>{scene.remove(o);o.geometry.dispose();o.material.dispose()});
+    meshes.forEach(m=>m.objs.forEach(o=>{o.userData.body=true;scene.add(o)}));
+    colorKey='';msg('');
+  }catch(e){console.error(e);msg(tr('مدل آناتومی بارگذاری نشد. صفحه را دوباره باز کن؛ دستورالعمل متنی پایین کامل است.',"The anatomy model didn't load. Reopen the page; the written instructions below are complete."))}
+}
+/* atlas: y up, +z front, +x left  ->  scene: x front, y up, +z right */
+function bake(obj,parts){
+  const g=obj.isMesh?obj:obj.children.find(c=>c.isMesh), src=g.geometry, P=src.attributes.position, N=src.attributes.normal, I=src.attributes._pid;
+  const unit=a=>{const arr=a.data?a.data.array:a.array;return !a.normalized?1:arr instanceof Int8Array?1/127:arr instanceof Int16Array?1/32767:1};
+  const n=P.count,pos=new Float32Array(n*3),nor=new Float32Array(n*3),pid=new Uint16Array(n),v=V(0,0,0),kp=unit(P),kn=unit(N);
+  for(let i=0;i<n;i++){
+    v.set(P.getX(i)*kp,P.getY(i)*kp,P.getZ(i)*kp).applyMatrix4(g.matrixWorld);
+    pos[3*i]=v.z;pos[3*i+1]=v.y;pos[3*i+2]=-v.x;
+    nor[3*i]=N.getZ(i)*kn;nor[3*i+1]=N.getY(i)*kn;nor[3*i+2]=-N.getX(i)*kn;
+    pid[i]=I.getX(i);
+  }
+  const geo=new THREE.BufferGeometry();geo.setIndex(src.index);
+  geo.setAttribute('position',new THREE.BufferAttribute(pos,3));geo.setAttribute('normal',new THREE.BufferAttribute(nor,3));
+  return {geo,pos,pid,n};
+}
+const bare=name=>name.replace(/\.(l|r)$/,'').replace(/[()]/g,'');
+const sideOf=name=>/\.r\)?$/.test(name)?'R':/\.l\)?$/.test(name)?'L':null;
+
+/* joint centres measured from the bones themselves */
+function measure(atlas){
+  const bones=atlas.meshes[1], verts={};
+  for(let i=0;i<bones.n;i++){const p=atlas.parts[bones.pid[i]],k=bare(p.name)+'|'+(sideOf(p.name)||'');(verts[k]=verts[k]||[]).push(V(bones.pos[3*i],bones.pos[3*i+1],bones.pos[3*i+2]))}
+  const get=(n,s='')=>{const a=verts[n+'|'+s];if(!a)throw new Error('missing bone '+n+s);return a};
+  const avg=a=>a.reduce((t,v)=>t.add(v),V(0,0,0)).divideScalar(a.length);
+  const top=(a,d)=>{const m=Math.max(...a.map(v=>v.y));return a.filter(v=>v.y>m-d)};
+  const bot=(a,d)=>{const m=Math.min(...a.map(v=>v.y));return a.filter(v=>v.y<m+d)};
+  const body=n=>{const a=get(n),xs=a.map(v=>v.x).sort((x,y)=>x-y),cut=xs[Math.floor(xs.length*.55)];return avg(a.filter(v=>v.x>cut))};
+  const R={side:{}};
+  for(const s of ['R','L']){
+    const fem=get('Femur',s),head=top(fem,.045).sort((a,b)=>Math.abs(a.z)-Math.abs(b.z));
+    const hip=avg(head.slice(0,Math.ceil(head.length*.45)));
+    const knee=avg(bot(fem,.03)).add(avg(top(get('Tibia',s),.025))).multiplyScalar(.5);
+    const ankle=avg(get('Talus',s)), toe=avg(get('Distal phalanx of second finger of foot',s));
+    const sh=avg(top(get('Humerus',s),.04)), elbow=avg(bot(get('Humerus',s),.025));
+    const wrist=avg(bot(get('Radius',s),.015)).add(avg(bot(get('Ulna',s),.015))).multiplyScalar(.5);
+    const tip=avg(get('Distal phalanx of third finger of hand',s)), ulnaEnd=avg(bot(get('Ulna',s),.015));
+    R.side[s]={hip,knee,ankle,toe,sh,elbow,wrist,tip,ulnaEnd};
+  }
+  R.H0=R.side.R.hip.clone().add(R.side.L.hip).multiplyScalar(.5);
+  const L=[5,4,3,2,1].map(i=>body('Vertebra L'+i)), T12=body('Vertebra T12');
+  const mid=(a,b)=>a.clone().add(b).multiplyScalar(.5);
+  R.J=[null,L[0].clone().add(V(0,-.02,0)),mid(L[0],L[1]),mid(L[1],L[2]),mid(L[2],L[3]),mid(L[3],L[4]),mid(L[4],T12),mid(body('Vertebra C7'),body('Vertebra T1')),avg(get('Atlas C1'))];
+  R.spineY=[L[0].y-.035,L[0].y,L[1].y,L[2].y,L[3].y,L[4].y,T12.y+.02];
+  const a=R.side.R;
+  R.len={thigh:a.hip.distanceTo(a.knee),shin:a.knee.distanceTo(a.ankle),ua:a.sh.distanceTo(a.elbow),fa:a.elbow.distanceTo(a.wrist)};
+  return R;
+}
+
+/* skin weights: every vertex follows at most two segments */
+const smooth=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
+function chain(y,knots){ // knots from high to low: [y, segment]
+  if(y>=knots[0][0])return [knots[0][1],knots[0][1],1];
+  for(let i=1;i<knots.length;i++)if(y>=knots[i][0]){const [y1,s1]=knots[i-1],[y0,s0]=knots[i];return [s1,s0,smooth((y-y0)/(y1-y0))]}
+  const s=knots[knots.length-1][1];return [s,s,1];
+}
+function weigher(name,kind,R){
+  const n=bare(name), s=sideOf(name)||'R', o=s==='R'?9:15, a=R.side[s];
+  const [ua,fa,ha,th,sh,ft]=[o,o+1,o+2,o+3,o+4,o+5], one=k=>()=>[k,k,1];
+  const spine=y=>chain(y,R.spineY.map((yy,i)=>[yy,i]).reverse());
+  const hy=a.hip.y, ky=a.knee.y, ay=a.ankle.y, sy=a.sh.y, ey=a.elbow.y, wy=a.wrist.y;
+  // how far along the forearm a vertex sits decides how much it turns with the hand
+  const fo=a.wrist.clone().sub(a.elbow), tw=k=>k?(s==='R'?22:25)+k:fa;
+  const twist=(x,y,z)=>{const f=Math.max(0,Math.min(.999,((x-a.elbow.x)*fo.x+(y-a.elbow.y)*fo.y+(z-a.elbow.z)*fo.z)/fo.lengthSq()))*3,k=Math.floor(f);return [tw(k+1),tw(k),f-k]};
+  if(kind==='b'){
+    const m=n.match(/^Vertebra L(\d)/);if(m)return one(6-+m[1]);
+    if(/Scapula/.test(n))return one(s==='R'?21:22);if(/Clavicle/.test(n))return ()=>[s==='R'?21:22,6,.55];
+    if(/^Vertebra T|rib|sternum|Xiphoid/i.test(n))return one(6);
+    if(/^Vertebra C|^Atlas|^Axis|Hyoid|cartilage$|Cricoid|Thyroid|Arytenoid|Corniculate/.test(n)&&!/nasal|alar/i.test(n))return one(7);
+    if(/Humerus/.test(n))return one(ua); if(/Ulna/.test(n))return one(fa); if(/Radius/.test(n))return twist;
+    if(/finger of hand|metacarpal|Capitate|Hamate|Lunate|Pisiform|Scaphoid|Trapezium|Trapezoid|Triquetrum/.test(n))return one(ha);
+    if(/Hip bone|Sacrum|Coccyx/.test(n))return one(0); if(/Femur/.test(n))return one(th);
+    if(/Patella/.test(n))return ()=>[th,sh,.45]; if(/Tibia|Fibula/.test(n))return one(sh);
+    if(/foot|metatarsal|Calcaneus|Talus|Cuboid|cuneiform|Navicular/.test(n))return one(ft);
+    return one(8);
+  }
+  if(/of foot|hallucis brevis|Abductor hallucis|adductor hallucis|Quadratus plantae|Extensor digitorum brevis|Flexor digitorum brevis|Plantar interossei/i.test(n))return one(ft);
+  if(/of hand|pollicis brevis|Opponens|adductor pollicis|Palmar interossei/i.test(n))return one(ha);
+  if(/Gluteus maximus/.test(n))return (x,y)=>chain(y,[[hy+.02,0],[hy-.13,th]]);
+  if(/Gluteus m|Piriformis|gemellus|Obturator|Quadratus femoris/.test(n))return (x,y)=>chain(y,[[hy+.03,0],[hy-.06,th]]);
+  if(/Psoas/.test(n))return (x,y)=>y>=R.spineY[1]?spine(y):chain(y,[[R.spineY[1],1],[hy+.04,0],[hy,0],[hy-.08,th]]);
+  if(/Iliacus/.test(n))return (x,y)=>chain(y,[[hy+.02,0],[hy-.07,th]]);
+  if(/Adductor|Pectineus/.test(n))return (x,y)=>chain(y,[[hy-.01,0],[hy-.15,th]]);
+  if(/Vastus|Rectus femoris|Sartorius|Gracilis|Iliotibial|Semi(membranosus|tendinosus)|biceps femoris/i.test(n))return (x,y)=>chain(y,[[hy+.05,0],[hy-.11,th],[ky+.07,th],[ky-.04,sh]]);
+  if(/gastrocnemius|Soleus|Plantaris|Popliteus|Tibialis|Fibularis|digitorum longus|hallucis longus/i.test(n))return (x,y)=>chain(y,[[ky+.06,th],[ky-.05,sh],[ay+.05,sh],[ay-.01,ft]]);
+  if(/biceps brachii|triceps|Brachialis/.test(n))return (x,y)=>chain(y,[[sy+.01,6],[sy-.08,ua],[ey+.05,ua],[ey-.04,fa]]);
+  if(/carpi|digitorum|pollicis|indicis|digiti|pronator|Pronator|Supinator|Anconeus|Brachioradialis|Palmaris/.test(n))return (x,y,z)=>y>ey-.02?chain(y,[[ey+.06,ua],[ey-.02,fa]]):y<wy-.015?[ha,ha,1]:twist(x,y,z);
+  if(/deltoid/.test(n))return (x,y,z)=>{const w=Math.max(smooth((sy-.02-y)/.09),smooth((Math.abs(z)-Math.abs(a.sh.z)+.02)/.06));return [ua,s==='R'?21:22,w]};
+  if(/pectoralis major|Latissimus|Teres|spinatus|Subscapularis|Coracobrachialis/i.test(n))return (x,y,z)=>{
+    const w=smooth((Math.abs(z)-Math.abs(a.sh.z)+.08)/.12);
+    if(w>.001){const b=y<R.spineY[6]?spine(y)[0]:6;return [ua,b,w]} return spine(y)};
+  if(/Trapezius|trapezius|Rhomboid|Serratus|Levator scapulae|Pectoralis minor|Subclavius/i.test(n))return (x,y)=>chain(y,[[1.56,8],[1.49,7],[1.43,6],[R.spineY[6],6]].concat(R.spineY.slice(0,6).map((yy,i)=>[yy,i]).reverse()));
+  if(/capitis|colli|Scalen|Sterno(cleido|hyoid|thyroid)|hyoid|constrictor|arytenoid|cricothyroid|Platysma|digastric/i.test(n))return (x,y)=>chain(y,[[1.57,8],[1.50,7],[1.45,7],[1.38,6]]);
+  if(/pubo|Iliococcygeus|Coccygeus|sphincter|Pyramidalis/i.test(n))return one(0);
+  if(/Diaphragm|intercostal|costarum|Transversus thoracis/i.test(n))return one(6);
+  return (x,y)=>y>1.54?[8,8,1]:spine(y);   // trunk wall and back muscles follow the spine level by level
+}
+function skin(m,atlas,R){
+  const bone=new Float32Array(m.n*2),w=new Float32Array(m.n),lum=new Float32Array(m.n),fns={};
+  for(let i=0;i<m.n;i++){const id=m.pid[i];let f=fns[id];
+    if(!f){const p=atlas.parts[id];f=fns[id]={w:weigher(p.name,p.kind,R),lum:p.kind==='b'&&/^Vertebra L/.test(p.name)?1:0}}
+    const r=f.w(m.pos[3*i],m.pos[3*i+1],m.pos[3*i+2]);bone[2*i]=r[0];bone[2*i+1]=r[1];w[i]=r[2];lum[i]=f.lum}
+  m.geo.setAttribute('aBone',new THREE.BufferAttribute(bone,2));m.geo.setAttribute('aW',new THREE.BufferAttribute(w,1));
+  m.geo.setAttribute('aLum',new THREE.BufferAttribute(lum,1));
+  m.geo.setAttribute('aCol',new THREE.BufferAttribute(new Uint8Array(m.n*4),4,true));
+}
+
+/* colours per muscle for the current exercise, side and layer */
+const ROLE={S:[232,72,40],H:[240,165,20],T:[86,110,235]};
+function paint(ex,side){
+  const key=ex.id+side+layer+solo+quality;if(!atlas||key===colorKey)return;colorKey=key;
+  const list=ex.muscles, lut=atlas.parts.map(p=>{
+    if(p.kind==='b')return [233,224,204,255];
+    const n=bare(p.name),s=sideOf(p.name);
+    for(let k=0;k<list.length;k++){const t=list[k];
+      if(!t.re.test(n)||(t.back&&s!==(side?'L':'R')))continue;
+      if(solo!==null&&solo!==k)continue;
+      return layer==='bones'?[0,0,0,0]:[...ROLE[t.role],255]}
+    return layer==='all'?[168,92,82,255]:layer==='focus'?[196,120,108,18]:[0,0,0,0];
+  });
+  for(const m of atlas.meshes){const c=m.geo.attributes.aCol;for(let i=0;i<m.n;i++)c.array.set(lut[m.pid[i]],4*i);c.needsUpdate=true}
+}
+
+function ik(root,target,l1,l2,pole){
+  const d=target.clone().sub(root);let len=d.length();const u=d.normalize();
+  len=Math.min(Math.max(len,Math.abs(l1-l2)+.001),l1+l2-.001);
+  const a=(l1*l1-l2*l2+len*len)/(2*len), h=Math.sqrt(Math.max(0,l1*l1-a*a));
+  const p=pole.clone().sub(u.clone().multiplyScalar(pole.dot(u))).normalize();
+  return [root.clone().add(u.clone().multiplyScalar(a)).add(p.multiplyScalar(h)), root.clone().add(u.multiplyScalar(len))];
+}
+function basis(u){const e1=u.clone().normalize(),z=V(0,0,1),e2=z.sub(e1.clone().multiplyScalar(e1.z)).normalize();return new THREE.Matrix4().makeBasis(e1,e2,e1.clone().cross(e2))}
+/* maps the rest segment a0->b0 onto a->b */
+function limb(out,a0,b0,a,b){
+  const R=basis(b.clone().sub(a)).multiply(basis(b0.clone().sub(a0)).transpose());
+  out.makeTranslation(a.x,a.y,a.z).multiply(R).multiply(new THREE.Matrix4().makeTranslation(-a0.x,-a0.y,-a0.z));
+}
+function turn(out,at,rest,deg){out.makeTranslation(at.x,at.y,at.z).multiply(new THREE.Matrix4().makeRotationZ(deg*Math.PI/180)).multiply(new THREE.Matrix4().makeTranslation(-rest.x,-rest.y,-rest.z))}
+
+/* trunk transforms for a pose */
+function trunk(M,q){
+  const R=rig,P=V(q.P[0],q.P[1],0),tau=q.tilt*.8,pel=q.a-90-tau,tho=q.a-90,hd=q.hd-90;
+  turn(M[0],P,R.H0,pel);
+  for(let i=1;i<=6;i++)turn(M[i],R.J[i].clone().applyMatrix4(M[i-1]),R.J[i],pel+(tho-pel)*i/6);
+  turn(M[7],R.J[7].clone().applyMatrix4(M[6]),R.J[7],(tho+hd)/2);
+  turn(M[8],R.J[8].clone().applyMatrix4(M[7]),R.J[8],hd);
+}
+/* leg joints from a pose's targets */
+function legIK(q,s,hip){
+  const a=rig.side[s],len=rig.len,L=q['L'+s],z=a.hip.z,fl=a.ankle.distanceTo(a.toe);let knee,ank;
+  if(L.knee){knee=hip.clone().add(V(L.knee[0],L.knee[1],hip.z).sub(hip).setLength(len.thigh));
+    ank=knee.clone().add(V(L.ankle[0]-L.knee[0],L.ankle[1]-L.knee[1],0).setLength(len.shin))}
+  else [knee,ank]=ik(hip,V(L.a[0],L.a[1],z),len.thigh,len.shin,V(L.k[0],L.k[1],0));
+  let toe;
+  if(L.knee||Math.abs(q.a-10)<1)toe=V(-1,-.12,0);                      // kneeling: top of the foot on the mat
+  else if(ank.y>.15){const d=ank.clone().sub(knee).normalize();toe=V(-d.y,d.x,0)} // foot in the air
+  else toe=V(1,-.3,0);                                                 // sole on the floor
+  return {knee,ank,toe:ank.clone().add(toe.setLength(fl))};
+}
+/* shoulder joint: lifts a little as the arm goes overhead (scapula moving with the humerus) */
+const UPARM=.29;
+function shoulder(M,s,q,target){
+  const base=rig.side[s].sh.clone().applyMatrix4(M[6]),up=V(Math.cos(q.a*Math.PI/180),Math.sin(q.a*Math.PI/180),0);
+  const d=target.clone().sub(base).setZ(0).normalize();
+  const raise=smooth((Math.acos(Math.max(-1,Math.min(1,-d.dot(up))))*180/Math.PI-40)/130);
+  return {sh:base.clone().addScaledVector(up,.04*raise),shift:up.clone().multiplyScalar(.04*raise)};
+}
+const handTarget=(q,s)=>{const A=q['A'+s];return V(A.h[0],A.h[1],(s==='R'?1:-1)*(A.z+.02))};
+function armIK(q,s,sh){
+  const a=rig.side[s],len=rig.len,A=q['A'+s],sg=s==='R'?1:-1;
+  // hang: a relaxed arm follows its shoulder, nearly straight, slightly forward and clear of the thigh
+  const t=A.hang?V(sh.x+.05,sh.y-(len.ua+len.fa)*.985,sh.z+sg*.07):handTarget(q,s);
+  const d=t.clone().sub(sh).setZ(0).normalize();   // elbow points to the back of the upper arm
+  const [el,wr]=ik(sh,t,len.ua,len.fa,V(d.y,-d.x,sg*.3));
+  const fore=wr.clone().sub(el).normalize();
+  const flat=Math.abs(q.a-10)<20?smooth((.14-wr.y)/.08):0;             // palm turns flat as it nears the floor
+  const hand=fore.lerp(V(1,-.1,0).normalize(),flat).setLength(a.wrist.distanceTo(a.tip));
+  return {el,wr,tip:wr.clone().add(hand)};
+}
+/* all limb joints of one keyframe, used as the two ends of a swing */
+function joints(q){
+  const M=Array.from({length:9},()=>new THREE.Matrix4());trunk(M,q);const out={};
+  for(const s of ['R','L']){const hip=rig.side[s].hip.clone().applyMatrix4(M[0]),{sh}=shoulder(M,s,q,handTarget(q,s));
+    out[s]=Object.assign({hip,sh},legIK(q,s,hip),armIK(q,s,sh))}
+  return out;
+}
+/* rotate the bone direction from pose A to pose B: joints travel on arcs and bones keep their length */
+function swing(from,a0,a1,b0,b1,t){
+  const u=a1.clone().sub(a0),v=b1.clone().sub(b0),len=u.length()+(v.length()-u.length())*t;
+  const full=new THREE.Quaternion().setFromUnitVectors(u.normalize(),v.normalize());
+  return from.clone().add(u.applyQuaternion(new THREE.Quaternion().slerp(full,t)).multiplyScalar(len));
+}
+const same=(x,y)=>JSON.stringify(x)===JSON.stringify(y);
+/* p = degrees of forearm pronation from the atlas position (palm forward, thumb out):
+   about 90 is palm facing the body, about 175 is palm down on the mat */
+function hand(M,s,a,el,wr,tip,p){
+  const o=s==='R'?9:15, first=s==='R'?23:26, sg=s==='R'?1:-1, base=M[o+1];
+  const axis=a.ulnaEnd.clone().applyMatrix4(base).sub(el).normalize();
+  const turnBy=k=>new THREE.Matrix4().makeTranslation(el.x,el.y,el.z).multiply(new THREE.Matrix4().makeRotationAxis(axis,-sg*p*k*Math.PI/180)).multiply(new THREE.Matrix4().makeTranslation(-el.x,-el.y,-el.z)).multiply(base);
+  for(let k=1;k<=3;k++)M[first+k-1].copy(turnBy(k/3));
+  const full=M[first+2], w=a.wrist.clone().applyMatrix4(full);
+  const along=a.tip.clone().applyMatrix4(full).sub(w).normalize(), want=tip.clone().sub(wr).normalize();
+  const bend=new THREE.Quaternion().setFromUnitVectors(along,want);
+  M[o+2].makeTranslation(w.x,w.y,w.z).multiply(new THREE.Matrix4().makeRotationFromQuaternion(bend)).multiply(new THREE.Matrix4().makeTranslation(-w.x,-w.y,-w.z)).multiply(full);
+  return w;
+}
+function solve(q,A=q,B=q,t=1){
+  const M=uB.value,R=rig;
+  trunk(M,q);
+  const out={lumbar:R.J[3].clone().applyMatrix4(M[3])};
+  const JA=joints(A),JB=joints(B);
+  for(const s of ['R','L']){
+    const o=s==='R'?9:15,a=R.side[s],ja=JA[s],jb=JB[s];
+    const hip=a.hip.clone().applyMatrix4(M[0]);
+    let knee,ank,toe;
+    if(same(A['L'+s],B['L'+s]))({knee,ank,toe}=legIK(q,s,hip));       // planted foot stays put
+    else{knee=swing(hip,ja.hip,ja.knee,jb.hip,jb.knee,t);ank=swing(knee,ja.knee,ja.ank,jb.knee,jb.ank,t);toe=swing(ank,ja.ank,ja.toe,jb.ank,jb.toe,t)}
+    const planted=same(A['A'+s].h,B['A'+s].h);
+    const target=planted?handTarget(q,s):swing(a.sh.clone().applyMatrix4(M[6]),ja.sh,ja.wr,jb.sh,jb.wr,t);
+    const {sh,shift}=shoulder(M,s,q,target);
+    let el,wr,tip;
+    if(planted)({el,wr,tip}=armIK(q,s,sh));
+    else{el=swing(sh,ja.sh,ja.el,jb.sh,jb.el,t);wr=swing(el,ja.el,ja.wr,jb.el,jb.wr,t);tip=swing(wr,ja.wr,ja.tip,jb.wr,jb.tip,t)}
+    M[s==='R'?21:22].makeTranslation(shift.x,shift.y,shift.z).multiply(M[6]);
+    limb(M[o],a.sh,a.elbow,sh,el);limb(M[o+1],a.elbow,a.wrist,el,wr);
+    wr=hand(M,s,a,el,wr,tip,q['A'+s].p);
+    limb(M[o+3],a.hip,a.knee,hip,knee);limb(M[o+4],a.knee,a.ankle,knee,ank);limb(M[o+5],a.ankle,a.toe,ank,toe);
+    out[s]={hip,knee,ank,toe,sh,el,wr,tip};
+  }
+  return out;
+}
+const lerp=(a,b,t)=>typeof a==='number'?a+(b-a)*t:Array.isArray(a)?a.map((v,i)=>lerp(v,b[i],t)):Object.fromEntries(Object.keys(a).map(k=>[k,lerp(a[k],b[k],t)]));
+
+function draw(q,ex,side=0,A=q,B=q,k=1){
+  if(!renderer)return;
+  if(rig){
+    const J=solve(q,A,B,k);paint(ex,side);
+    const arched=q.arch>.03,flat=q.arch<.004;
+    uArch.value.set(arched?0xf2a900:0x1fbf5a);
+    const t=arched?T('قوس کمر: زیاد','Lumbar curve: arched'):flat?T('قوس کمر: صاف','Lumbar curve: flat'):T('قوس کمر: خنثی','Lumbar curve: neutral');if($('#arch').textContent!==t)$('#arch').textContent=t;
+    const standing=q.P[1]>.7,upright=ex.id==='hip';
+    let ty=standing?.88:upright?.66:.34, halfW=1.0, halfH=standing?.98:upright?.8:.62, tx=0;
+    if(ex.id==='bird')tx=-.05; else if(ex.id==='bug')tx=-.1; else if(!standing&&!upright)tx=-.08;
+    if(zoom){tx=J.lumbar.x;ty=J.lumbar.y;halfW=.34;halfH=.34}
+    center.x+=(tx-center.x)*.12;center.y+=(ty-center.y)*.15;center.z=0;
+    const half=Math.tan(camera.fov*Math.PI/360);
+    const dist=Math.max(halfW/(half*camera.aspect),halfH/half);
+    camera.position.set(center.x+dist*Math.sin(yaw)*Math.cos(pitch),center.y+dist*Math.sin(pitch),dist*Math.cos(yaw)*Math.cos(pitch));
+    camera.lookAt(center);
+  }
+  renderer.render(scene,camera);
+}
+
+/* ---------- state & storage ---------- */
+const KEY='lordosis.v1';
+let S={days:{},settings:{}}, dirty=new Set();
+try{const c=JSON.parse(localStorage.getItem(KEY));if(c&&c.S){S=c.S;dirty=new Set(c.dirty||[])}}catch(e){}
+const cache=()=>{try{localStorage.setItem(KEY,JSON.stringify({S,dirty:[...dirty]}))}catch(e){}};
+const dkey=(d=new Date())=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const ago=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-n);return d};
+const day=k=>S.days[k]||{done:{},pain:null,breaks:0};
+let col=null, ready=false, writing=false;
+function save(id){dirty.add(id);cache();flush();render()}
+async function flush(){
+  if(!col||!ready||writing)return;writing=true;
+  try{while(dirty.size){const id=dirty.values().next().value;dirty.delete(id);
+      const data=id==='settings'?S.settings:S.days[id.slice(2)];
+      try{await col.doc(id).set(JSON.parse(JSON.stringify(data||{})))}catch(e){dirty.add(id);setSync(tr('ذخیره‌ی ابری ناموفق؛ فعلاً روی همین دستگاه',"Cloud save failed; kept on this device for now"));break}
+      cache()}}
+  finally{writing=false}
+}
+let syncMsg=tr('در حال آماده‌سازی…','Getting ready…');
+const setSync=t=>{syncMsg=t;$('#sync').textContent=t};
+async function connect(){
+  const local=()=>setSync(tr('ذخیره روی همین مرورگر',"Saved in this browser"));
+  const timer=setTimeout(local,8000);
+  try{
+    const c=window.claude; const [db,user]=c&&c.use?await Promise.all([c.use('db'),c.use('user')]):[null,null];
+    const uid=user&&await user.id();
+    if(!db||!uid){clearTimeout(timer);local();return}
+    col=db.collection('data/users/'+uid);
+    col.onSnapshot(snap=>{
+      clearTimeout(timer);
+      for(const doc of snap.docs){
+        const v=JSON.parse(JSON.stringify(doc.data()));
+        if(doc.id==='settings'){S.settings=dirty.has('settings')?Object.assign({},v,S.settings):v}
+        else if(doc.id.startsWith('d-')){const k=doc.id.slice(2);
+          if(dirty.has(doc.id)){const m=day(k);S.days[k]={done:Object.assign({},v.done,m.done),pain:m.pain??v.pain??null,breaks:Math.max(m.breaks||0,v.breaks||0)}}
+          else S.days[k]=v}
+      }
+      if(!(snap.metadata&&snap.metadata.fromCache)){ready=true;flush()}
+      setSync(tr('ذخیره در حساب Claude تو',"Saved to your Claude account"));cache();render();gateCheck();
+    },()=>{setSync(tr('ذخیره‌ی ابری در دسترس نیست؛ روی همین دستگاه',"Cloud storage unavailable; saved on this device"))});
+  }catch(e){clearTimeout(timer);local()}
+}
+
+/* ---------- UI ---------- */
+let cur=0, mode='full', sound=true, run=null, demoStart=performance.now(), ac=null;
+const exNow=()=>cur<0?BREAK:EX[cur];
+const setsOf=ex=>mode==='quick'?1:ex.sets;
+function doseText(ex){const s=setsOf(ex);
+  return ex.hold?`${fa(s)} × ${fa(ex.hold)} ${T('ثانیه هر طرف','sec each side')}`:`${fa(s)} × ${fa(ex.reps)} ${T('تکرار','reps')}`}
+const readyText=()=>T('آماده؛ نمایش حرکت در حال پخش است','Ready; the demo is playing');
+function showEx(){const ex=exNow();$('#exTitle').textContent=ex.name;renderVideo();$('#exDose').textContent=doseText(ex);
+  $('#how').replaceChildren(...ex.how.map(t=>{const li=document.createElement('li');li.textContent=t;return li}));
+  $('#mistake').textContent=ex.miss;renderWhy()}
+function select(i){stopRun();cur=i;solo=null;demoStart=performance.now();render();showEx();
+  $('#big').textContent=fa(0);$('#status').textContent=readyText();$('#prog').style.width='0'}
+function toggle(id){const k=dkey(),d=S.days[k]=day(k);d.done[id]=!d.done[id];save('d-'+k)}
+function render(){
+  const k=dkey(),d=day(k),n=CORE.filter(e=>d.done[e.id]).length;
+  $('#dayProg').style.width=n/CORE.length*100+'%';
+  $('#count').textContent=`${fa(n)} ${T('از','of')} ${fa(CORE.length)}${n===CORE.length?T(' — کامل شد',' — done'):''}`;
+  const list=$('#list'), focused=document.activeElement&&document.activeElement.dataset.f;
+  list.replaceChildren(...EX.map((e,i)=>{
+    const row=document.createElement('div');row.className='exrow';
+    const c=document.createElement('button');c.className='chk'+(d.done[e.id]?' done':'');c.textContent=d.done[e.id]?'✓':'';c.dataset.f='c'+i;
+    c.setAttribute('aria-pressed',!!d.done[e.id]);c.setAttribute('aria-label',T('انجام شد: ','Done: ')+e.name);c.onclick=()=>toggle(e.id);
+    const b=document.createElement('button');b.className='ex'+(i===cur?' on':'');b.dataset.f='b'+i;
+    const t=document.createElement('span');t.className='tx';t.textContent=e.name;const sm=document.createElement('small');sm.textContent=doseText(e);t.append(sm);b.append(t);b.onclick=()=>select(i);
+    row.append(c,b);return row}));
+  if(focused){const el=list.querySelector(`[data-f="${focused}"]`);el&&el.focus()}
+  if(document.activeElement!==$('#pain'))$('#pain').value=d.pain??0;
+  $('#painVal').textContent=d.pain==null?T('ثبت نشده','not logged'):fa(d.pain)+T(' از ۱۰',' / 10');
+  $('#breaks').textContent=`${T('امروز','Today')}: ${fa(d.breaks||0)}`;
+  const first=Object.keys(S.days).sort()[0];
+  const wk=first?Math.floor((ago(0)-new Date(first+'T12:00'))/6048e5)+1:1;
+  $('#week').textContent=`${T('هفته‌ی','Week')} ${fa(wk)}${wk<=2?T(': تمرکز روی فرم درست',': focus on good form'):''}`;
+  const r=S.settings.review;
+  $('#reviewBadge').textContent=r?`${T('بازبینی (طبق ثبت خودت)','Review (as you recorded it)')}: ${r.name} — ${new Date(r.date+'T12:00').toLocaleDateString(locale())}`:T('بازبینی فیزیوتراپیست: انجام نشده','Physiotherapist review: not done');
+  renderProgress();
+}
+const CORE=EX.filter(e=>!e.optional);
+const complete=k=>CORE.every(e=>day(k).done[e.id]);
+function renderProgress(){
+  let streak=0,i=complete(dkey())?0:1;while(complete(dkey(ago(i)))){streak++;i++}
+  $('#sStreak').textContent=fa(streak);
+  $('#sWeek').textContent=fa([...Array(7).keys()].filter(n=>complete(dkey(ago(n)))).length);
+  $('#sBreaks').textContent=fa(day(dkey()).breaks||0);
+  $('#cal').replaceChildren(...[...Array(28).keys()].reverse().map(n=>{
+    const date=ago(n),k=dkey(date),c=CORE.filter(e=>day(k).done[e.id]).length,el=document.createElement('div');
+    el.className=(c===CORE.length?'l3':c>=2?'l2':c?'l1':'')+(n===0?' today':'');
+    el.textContent=date.toLocaleDateString(locale(),{day:'numeric'});el.title=`${date.toLocaleDateString(locale())}: ${fa(c)} ${T('حرکت','exercises')}`;return el}));
+  const pts=[...Array(28).keys()].reverse().map((n,i)=>({i,date:ago(n),v:day(dkey(ago(n))).pain})).filter(p=>p.v!=null);
+  const box=$('#chart');
+  if(!pts.length){box.innerHTML=`<p class="muted">${T('هنوز دردی ثبت نشده. در تب «امروز» ثبت کن تا روند را ببینی.','No pain logged yet. Log it on the Today tab to see the trend.')}</p>`;$('#painTable').innerHTML='';return}
+  const W=640,H=180,x=i=>30+i*(W-44)/27,y=v=>12+(10-v)*(H-40)/10;
+  let g=`<svg viewBox="0 0 ${W} ${H}" width="100%" direction="ltr" role="img" aria-label="${T('نمودار درد ۲۸ روز اخیر','Pain over the last 28 days')}">`;
+  for(const v of [0,5,10])g+=`<line x1="30" x2="${W-14}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="22" y="${y(v)+4}" text-anchor="end" font-size="11" fill="var(--ink2)">${fa(v)}</text>`;
+  g+=`<text x="30" y="${H-6}" font-size="11" fill="var(--ink2)">${T('۲۷ روز پیش','27 days ago')}</text><text x="${W-14}" y="${H-6}" text-anchor="end" font-size="11" fill="var(--ink2)">${T('امروز','today')}</text>`;
+  g+=`<polyline fill="none" stroke="var(--acc)" stroke-width="2" points="${pts.map(p=>x(p.i)+','+y(p.v)).join(' ')}"/>`;
+  for(const p of pts)g+=`<circle cx="${x(p.i)}" cy="${y(p.v)}" r="4.5" fill="var(--acc)" stroke="var(--card)" stroke-width="2"/><circle cx="${x(p.i)}" cy="${y(p.v)}" r="11" fill="transparent" data-tip="${p.date.toLocaleDateString(locale())} — ${T('درد','pain')} ${fa(p.v)}"/>`;
+  box.innerHTML=g+'</svg>';
+  $('#painTable').innerHTML=`<tr><th>${T('تاریخ','Date')}</th><th>${T('درد','Pain')}</th></tr>`+pts.slice().reverse().map(p=>`<tr><td>${p.date.toLocaleDateString(locale())}</td><td>${fa(p.v)}</td></tr>`).join('');
+}
+$('#chart').addEventListener('pointermove',e=>{const t=e.target.dataset.tip,tip=$('#tip');if(!t){tip.style.display='none';return}tip.textContent=t;tip.style.display='block';tip.style.left=Math.max(4,e.clientX-60)+'px';tip.style.top=(e.clientY-34)+'px'});
+$('#chart').addEventListener('pointerleave',()=>$('#tip').style.display='none');
+
+/* ---------- guided session ---------- */
+function beep(f=660,len=.15){if(!sound||!ac)return;const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f;g.gain.setValueAtTime(.15,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+len);o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+len)}
+function unlockAudio(){try{ac=ac||new AudioContext();ac.resume()}catch(e){}}
+/* a session is a flat list of steps: {from,to,dur,move,cue,label,side,mirror} */
+const mirror=q=>mod(q,{LR:q.LL,LL:q.LR,AR:q.AL,AL:q.AR});
+const setOf=(s,n)=>`${T('ست','Set')} ${fa(s+1)} ${T('از','of')} ${fa(n)}`;
+function buildSteps(ex){
+  const steps=[],F=ex.frames,sets=setsOf(ex);
+  const push=(o)=>steps.push(Object.assign({move:2},o));
+  push({from:F[0][0],to:F[0][0],dur:5,cue:T('آماده شو','Get ready'),label:T('ثانیه تا شروع','seconds to start')});
+  for(let s=0;s<sets;s++){
+    if(ex.hold){for(const side of [0,1]){const a=F[0][0],b=F[1][0];
+        push({from:a,to:a,dur:6,cue:side?T('پا را عوض کن: زانوی دیگر روی زمین','Switch legs: other knee on the floor'):F[0][2],label:side?T('طرف دوم','Second side'):T('طرف اول','First side'),side});
+        push({from:a,to:b,dur:ex.hold,move:3,cue:F[1][2],label:`${setOf(s,sets)}${T('، ',', ')}${side?T('طرف دوم','second side'):T('طرف اول','first side')}`,side,beepEnd:true})}}
+    else{
+      const per=ex.alt?F.length/2:F.length;
+      for(let r=0;r<ex.reps;r++){const base=ex.alt?(r%2)*2:0;
+        for(let i=0;i<per;i++){const f=F[base+i],prev=r===0&&i===0?F[0]:F[(base+i-1+F.length)%F.length];
+          push({from:prev[0],to:f[0],dur:f[1],cue:f[2],label:`${setOf(s,sets)}${T('، ',', ')}${T('تکرار','rep')} ${fa(r+1)} ${T('از','of')} ${fa(ex.reps)}`,tick:i===0})}}
+    }
+    if(s<sets-1)push({from:F[0][0],to:F[0][0],dur:15,cue:T('استراحت؛ آرام نفس بکش','Rest; breathe slowly'),label:T('استراحت','Rest')});
+  }
+  return steps;
+}
+function startRun(){unlockAudio();const ex=exNow(),steps=buildSteps(ex);
+  run={ex,steps,i:0,t:0,total:steps.reduce((a,s)=>a+s.dur,0),elapsed:0,paused:false,last:Date.now()};
+  startLabel();beep(880)}
+function startLabel(){$('#start').textContent=!run?T('شروع هدایت‌شده','Start guided session'):run.paused?T('ادامه','Resume'):T('توقف موقت','Pause')}
+function stopRun(){run=null;startLabel()}
+$('#start').onclick=()=>{if(!run){if(cur>=0&&!screened()){showGate(true);return}startRun()}else{unlockAudio();run.paused=!run.paused;run.last=Date.now();startLabel()}};
+$('#skip').onclick=()=>select(cur<0?0:(cur+1)%EX.length);
+const soundLabel=()=>$('#sound').textContent=sound?T('صدا: روشن','Sound: on'):T('صدا: خاموش','Sound: off');
+$('#sound').onclick=e=>{sound=!sound;soundLabel();e.target.setAttribute('aria-pressed',sound)};
+function finish(){const ex=run.ex;stopRun();beep(990,.5);
+  if(ex.id==='break'){logBreak();$('#status').textContent=T('استراحت ثبت شد','Break logged');return}
+  const k=dkey(),d=S.days[k]=day(k);d.done[ex.id]=true;save('d-'+k);
+  const next=EX.findIndex(e=>!e.optional&&!d.done[e.id]);
+  if(next>=0){select(next);$('#status').textContent=T('ثبت شد. برای حرکت بعدی «شروع» را بزن.','Saved. Press start for the next exercise.');}
+  else{$('#status').textContent=T('برنامه‌ی امروز کامل شد','Today’s routine is complete');toast(T('آفرین! حرکت‌های اصلی امروز ثبت شد. درد امروز را هم ثبت کن.','Well done! Today’s main exercises are logged. Log your pain too.'))}}
+function tickRun(){
+  if(!run||run.paused)return;
+  const now=Date.now(),dt=Math.min((now-run.last)/1000,1);run.last=now;run.t+=dt;run.elapsed+=dt;
+  let st=run.steps[run.i];
+  if(run.t>=st.dur){if(st.beepEnd)beep(520,.4);run.t=0;run.i++;if(run.i>=run.steps.length){finish();return}st=run.steps[run.i];if(st.tick||st.side!==undefined)beep()}
+  $('#big').textContent=fa(Math.ceil(st.dur-run.t));$('#status').textContent=st.label;$('#prog').style.width=Math.min(100,run.elapsed/run.total*100)+'%';
+}
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+const ease=t=>t*t*t*(t*(t*6-15)+10);   // minimum-jerk profile, close to how people move
+function frame(now){
+  const ex=exNow();let a,b,t,cue,side=0;
+  if(run){const st=run.steps[run.i];a=st.from;b=st.to;t=Math.min(1,run.t/Math.min(st.move,st.dur));cue=st.cue;side=st.side||0}
+  else{const F=ex.frames,period=3.6,x=Math.max(0,now-demoStart)/1000/period,i=Math.floor(x)%F.length;a=F[(i-1+F.length)%F.length][0];b=F[i][0];t=Math.min(1,(x%1)/.62);cue=F[i][2]}
+  if(side){a=mirror(a);b=mirror(b)}
+  const k=calm.matches?1:ease(t),q=lerp(a,b,k);
+  if($('#cue').textContent!==String(cue))$('#cue').textContent=cue;
+  if(!$('section[data-p="today"]').hidden)draw(q,ex,side,a,b,k);
+  requestAnimationFrame(frame);
+}
+
+/* ---------- tabs, pain, breaks ---------- */
+function tab(t){$$('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));$$('section[data-p]').forEach(s=>s.hidden=s.dataset.p!==t)}
+$$('#tabs button').forEach(b=>b.onclick=()=>tab(b.dataset.t));
+$$('[data-v]').forEach(b=>b.onclick=()=>{const [y,p]=b.dataset.v.split(',');yaw=+y;pitch=+p});
+$$('[data-layer]').forEach(b=>b.onclick=()=>setLayer(b.dataset.layer));
+$('#zoom').onclick=e=>{zoom=!zoom;e.target.setAttribute('aria-pressed',zoom)};
+const hqLabel=()=>$('#hq').textContent=quality==='full'?T('جزئیات: بالا','Detail: high'):T('جزئیات: سبک','Detail: light');
+$('#hq').onclick=async e=>{e.target.disabled=true;await loadModel(quality==='lite'?'full':'lite');e.target.disabled=false;hqLabel()};
+$('#mode').onchange=e=>{mode=e.target.value;S.settings.mode=mode;select(cur);save('settings')};
+$('#pain').oninput=e=>$('#painVal').textContent=fa(+e.target.value)+T(' از ۱۰',' / 10');
+$('#pain').onchange=e=>{const k=dkey(),d=S.days[k]=day(k);d.pain=+e.target.value;save('d-'+k);if(d.pain>=6)toast(T('درد بالاست؛ امروز تمرین را سبک کن یا متوقف شو و اگر ادامه داشت با متخصص مشورت کن.','Pain is high; go easy or stop today, and see a professional if it continues.'))};
+function logBreak(){const k=dkey(),d=S.days[k]=day(k);d.breaks=(d.breaks||0)+1;save('d-'+k)}
+$('#logBreak').onclick=logBreak;
+$('#showBreak').onclick=()=>{select(-1);stage.scrollIntoView({behavior:'smooth',block:'center'})};
+
+/* ---------- safety gate ---------- */
+const FLAGS=[tr('بی‌اختیاری ادرار/مدفوع یا بی‌حسی ناحیه‌ی زین','Loss of bladder or bowel control, or numbness in the saddle area'),
+  tr('درد تیرکشنده به پا، بی‌حسی یا ضعف پا','Pain shooting into a leg, or leg numbness or weakness'),
+  tr('تب، کاهش وزن بی‌دلیل یا سابقه‌ی سرطان','Fever, unexplained weight loss or a history of cancer'),
+  tr('درد بعد از زمین خوردن یا تصادف، یا درد شبانه/در استراحت','Pain after a fall or accident, or pain at night or at rest'),
+  tr('بارداری','Pregnancy'),
+  tr('اسپوندیلولیستزی، شکستگی، پوکی استخوان یا جراحی اخیر کمر/شکم','Spondylolisthesis, fracture, osteoporosis, or recent back or abdominal surgery')];
+$('#flags').replaceChildren(...FLAGS.map(t=>{const l=document.createElement('label');l.className='ck';const i=document.createElement('input');i.type='checkbox';const s=document.createElement('span');s.textContent=t;l.append(i,s);i.onchange=gateUpdate;return l}));
+function gateUpdate(){const any=$$('#flags input').some(i=>i.checked);$('#gateStop').hidden=!any;$('#cleared').hidden=!any;
+  $('#gateOk').textContent=any?T('ادامه','Continue'):T('هیچ‌کدام را ندارم، شروع کنیم','None of these apply, let’s start');$('#gateOk').disabled=any&&!$('#clearedBox').checked}
+$('#clearedBox').onchange=gateUpdate;
+const screened=()=>!!S.settings.screened;
+function showGate(scroll){$('#gate').hidden=false;scroll&&$('#gate').scrollIntoView({behavior:'smooth'})}
+function gateCheck(){$('#gate').hidden=screened();if(S.settings.lang&&S.settings.lang!==LANG)useLang(S.settings.lang);if(S.settings.mode&&S.settings.mode!==mode&&!run){mode=S.settings.mode;$('#mode').value=mode;select(cur)}}
+$('#gateOk').onclick=()=>{S.settings.screened=dkey();$('#gate').hidden=true;save('settings')};
+$('#redo').onclick=()=>{delete S.settings.screened;$$('#flags input').forEach(i=>i.checked=false);$('#clearedBox').checked=false;gateUpdate();save('settings');showGate(true)};
+
+/* ---------- downloads / copy ---------- */
+let downloads=null, desktop=null;
+function toast(t){const el=$('#toast');el.textContent=t;el.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>el.style.display='none',7000)}
+async function copy(text,pre){try{await navigator.clipboard.writeText(text);toast(T('کپی شد','Copied'))}catch(e){if(pre){pre.hidden=false;pre.textContent=text;getSelection().selectAllChildren(pre)}toast(T('کپی خودکار نشد؛ متنِ انتخاب‌شده را دستی کپی کن','Automatic copy failed; copy the selected text yourself'))}}
+async function saveFile(filename,data){
+  if(!HOSTED){const u=URL.createObjectURL(new Blob([data],{type:filename.endsWith('.ics')?'text/calendar':'text/plain'})),a=document.createElement('a');
+    a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return true}
+  if(!downloads)return false;
+  try{await downloads.save({filename,data});return true}catch(e){toast(T('دانلود انجام نشد؛ از «کپی» استفاده کن','Download failed; use Copy instead'));return true}
+}
+/* calendar events carry the page link and a bullet summary; location.href is the sandbox frame, so the public link is written out */
+const PAGE_URL=HOSTED?'https://claude.ai/artifact/KnYhB58sfkYHosx24p1TXj':location.href.split(/[?#]/)[0];
+const dailyNotes=()=>[T('برنامه‌ی امروز (حدود ۱۰ دقیقه):',"Today's routine (about 10 minutes):"),...EX.map(e=>`• ${e.name}: ${doseText(e)}`),'',T('نکته‌ها:','Tips:'),
+  T('• آرام و کنترل‌شده حرکت کن و نفست را حبس نکن','• Move slowly with control and don’t hold your breath'),
+  T('• با درد تیز یا تیرکشنده به پا، متوقف شو','• Stop if you get sharp pain or pain shooting into a leg'),
+  T('• بعد از تمرین، انجامش را در صفحه ثبت کن','• Log it on the page when you finish'),'',
+  T('صفحه‌ی برنامه، انیمیشن‌ها و ویدیوها:','Routine, animations and videos:'),PAGE_URL].join('\n');
+const breakNotes=()=>[T('استراحت ۱ دقیقه‌ای:','1-minute break:'),...BREAK.how.map(t=>'• '+t),'• '+BREAK.miss,'',T('صفحه‌ی برنامه:','Routine page:'),PAGE_URL].join('\n');
+const icsEscape=t=>t.replace(/\\/g,'\\\\').replace(/\n/g,'\\n').replace(/,/g,'\\,').replace(/;/g,'\\;');
+/* RFC 5545: lines of at most 75 bytes, never splitting a character */
+function icsFold(line){const enc=new TextEncoder();let out='',n=0;for(const c of line){const b=enc.encode(c).length;if(n+b>74){out+='\r\n ';n=1}out+=c;n+=b}return out}
+const dailyTitle=()=>T('کمریار: تمرین ۱۰ دقیقه‌ای','BackMate: 10-minute routine');
+function icsText(){
+  const [h,m]=($('#tDaily').value||'09:30').split(':');
+  const stamp=new Date().toISOString().replace(/[-:]|\.\d{3}/g,'');
+  const d=dkey().replace(/-/g,'');
+  const days=$('#irWeek').checked?'SA,SU,MO,TU,WE':'MO,TU,WE,TH,FR';
+  const ev=(uid,hh,mm,rule,title,mins,notes)=>['BEGIN:VEVENT',`UID:${uid}@lordosis-desk`,`DTSTAMP:${stamp}`,`DTSTART:${d}T${hh}${mm}00`,`DURATION:PT${mins}M`,`RRULE:${rule}`,`SUMMARY:${title}`,`DESCRIPTION:${icsEscape(notes)}`,`URL:${PAGE_URL}`,'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${title}`,'TRIGGER:PT0M','END:VALARM','END:VEVENT'];
+  let L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//lordosis-desk//FA','CALSCALE:GREGORIAN',...ev('daily',h,m,'FREQ=DAILY',dailyTitle(),10,dailyNotes())];
+  if($('#icsBreaks').checked)for(let hr=10;hr<=17;hr++)L.push(...ev('break'+hr,String(hr),'00',`FREQ=WEEKLY;BYDAY=${days}`,T('بلند شو: استراحت ۱ دقیقه‌ای کمر','Stand up: 1-minute back break'),1,breakNotes()));
+  return L.concat('END:VCALENDAR').map(icsFold).join('\r\n');
+}
+function weekLabel(){const ir=$('#irWeek').checked;$('#icsBreaksTxt').textContent=`${T('استراحت ساعتی ۱۰ تا ۱۷','Hourly breaks, 10:00 to 17:00')}${T('، ',', ')}${ir?T('شنبه تا چهارشنبه','Saturday to Wednesday'):T('دوشنبه تا جمعه','Monday to Friday')}`}
+function gcal(){const [h,m]=($('#tDaily').value||'09:30').split(':');const d=dkey().replace(/-/g,'');
+  const end=new Date(2000,0,1,+h,+m+10);const e=String(end.getHours()).padStart(2,'0')+String(end.getMinutes()).padStart(2,'0');
+  $('#gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(dailyTitle())+`&dates=${d}T${h}${m}00/${d}T${e}00&recur=`+encodeURIComponent('RRULE:FREQ=DAILY')+'&details='+encodeURIComponent(dailyNotes())}
+$('#irWeek').onchange=()=>{weekLabel();S.settings.irWeek=$('#irWeek').checked;save('settings')};$('#tDaily').onchange=()=>{gcal();S.settings.time=$('#tDaily').value;save('settings')};
+$('#ics').onclick=async()=>{const t=icsText();if(!await saveFile('kamaryar-reminders.ics',t)){$('#icsOut').hidden=false;$('#icsOut').textContent=t;toast(T('دانلود اینجا در دسترس نیست؛ متن را در فایلی با پسوند ics ذخیره کن','Download isn’t available here; save the text in a file ending in .ics'))}};
+$('#icsCopy').onclick=()=>copy(icsText(),$('#icsOut'));
+
+$('#rSave').onclick=()=>{const name=$('#rName').value.trim(),date=$('#rDate').value;if(!name||!date){toast(T('نام و تاریخ را وارد کن','Enter a name and a date'));return}S.settings.review={name,date};save('settings');toast(T('ثبت شد','Saved'))};
+$('#rClear').onclick=()=>{delete S.settings.review;$('#rName').value=$('#rDate').value='';save('settings')};
+
+/* ---------- reminders ---------- */
+let bt=null, deskState='intro';
+const deskText=()=>$('#deskMsg').textContent={
+  intro:HOSTED?T('اگر این صفحه را از اپ دسکتاپ Claude به‌صورت «اپ» نصب کنی، می‌تواند اعلان واقعی سیستم بفرستد. اپ باید در حال اجرا باشد.','Install this page as an app from the Claude desktop app and it can send real system notifications. The app has to be running.')
+    :T('دکمه‌ی «آزمایش اعلان» را بزن و اجازه بده. تا وقتی این صفحه باز است، اعلان تمرین روزانه و استراحت می‌آید.','Press “Test notification” and allow it. While this page stays open you get the daily workout and break notifications.'),
+  installed:T('در اپ نصب‌شده هستی. بعد از ساعت تمرین (بالا)، اگر برنامه انجام نشده باشد اعلان می‌آید و تایمر پایین هم اعلان استراحت می‌فرستد. اپ باید باز یا در منوبار باشد.','You are in the installed app. After the workout time above you get a notification if the routine isn’t done, and the timer below sends break notifications. The app must be open or in the menu bar.'),
+  denied:T('اعلان سیستم اجازه داده نشد یا در دسترس نیست.','System notifications were not allowed or are unavailable.')}[deskState];
+const btLabel=()=>$('#breakTimer').textContent=bt?T('خاموش کردن','Turn off'):T('روشن کردن','Turn on');
+async function notify(body){toast(body);beep(740,.5);
+  if(desktop&&desktop.notification){try{await desktop.notification.show({body})}catch(e){deskState='denied';deskText()}}
+  else if(webNotify()){try{new Notification(T('کمریار','BackMate'),{body})}catch(e){}}}
+const webNotify=()=>!HOSTED&&'Notification' in window&&Notification.permission==='granted';
+const local={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+function startBreaks(){const every=+$('#every').value*6e4;bt={every,at:Date.now()+every};btLabel();local.set('lordosis.bt',$('#every').value)}
+function keepInMenuBar(){if(desktop&&desktop.tray)desktop.tray.set({title:T('کمریار','BackMate'),toolTip:T('یادآور تمرین کمریار','BackMate routine reminder'),menu:[{label:T('باز کردن','Open'),click:()=>desktop.window.show().catch(()=>{})}]}).catch(()=>{})}
+function appIcon(){const c=document.createElement('canvas');c.width=c.height=256;const g=c.getContext('2d');
+  g.fillStyle='#0f766e';g.beginPath();g.moveTo(56,0);g.arcTo(256,0,256,256,56);g.arcTo(256,256,0,256,56);g.arcTo(0,256,0,0,56);g.arcTo(0,0,256,0,56);g.fill();
+  g.strokeStyle='#fff';g.lineWidth=24;g.lineCap='round';g.beginPath();g.moveTo(118,48);g.bezierCurveTo(182,92,78,150,138,208);g.stroke();return c.toDataURL('image/png')}
+$('#breakTimer').onclick=e=>{
+  unlockAudio();
+  if(bt){bt=null;btLabel();$('#next').textContent='';local.set('lordosis.bt','');return}
+  startBreaks();keepInMenuBar();notify(T('یادآور استراحت روشن شد','Break reminder is on'));
+};
+/* in the installed app: once a day, after the chosen time, if the routine is not done */
+setInterval(()=>{if(!desktop&&!webNotify())return;const now=new Date(),hm=String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0');
+  if(hm>=($('#tDaily').value||'09:30')&&!complete(dkey())&&local.get('lordosis.nudged')!==dkey()){local.set('lordosis.nudged',dkey());notify(T('تمرین امروز کمر هنوز انجام نشده','Today’s back routine isn’t done yet'))}},30000);
+$('#every').onchange=()=>{if(bt)startBreaks()};
+setInterval(()=>{if(!bt)return;const left=bt.at-Date.now();
+  if(left<=0){bt.at=Date.now()+bt.every;notify(T('وقت بلند شدن است: یک پا عقب و لگن زیر، ۵ بار برای هر طرف','Time to stand: one foot back, tuck your pelvis, 5 times each side'))}
+  $('#next').textContent=`${T('بعدی','Next')}: ${fa(Math.max(1,Math.ceil((bt.at-Date.now())/6e4)))} ${T('دقیقه دیگر','min')}`},1000);
+
+async function extras(){
+  const c=window.claude;if(!c||!c.use)return;
+  c.use('downloads').then(d=>downloads=d).catch(()=>{});
+  try{const d=await c.use('desktop');if(!d)return;
+    if(d.notification){desktop=d;deskState='installed';deskText();$('#deskTest').hidden=false;keepInMenuBar();d.app.dock.setIcon(appIcon()).catch(()=>{});
+      const saved=local.get('lordosis.bt');if(saved){$('#every').value=saved;startBreaks()}}
+    else if(d.install&&await d.install.state()==='available'){$('#deskInstall').hidden=false;$('#deskInstall').onclick=()=>d.install.request().catch(()=>toast(T('نصب انجام نشد','Installation failed')))}
+  }catch(e){}
+}
+$('#deskTest').onclick=async()=>{
+  if(!HOSTED&&Notification.permission!=='granted'&&await Notification.requestPermission()!=='granted'){deskState='denied';deskText();return}
+  notify(T('اعلان کار می‌کند.','Notifications work.'))};
+if(!HOSTED&&'Notification' in window)$('#deskTest').hidden=false;
+
+/* timers keep going when rAF is throttled */
+setInterval(tickRun,100);
+S.settings.mode&&(mode=S.settings.mode,$('#mode').value=mode);
+S.settings.time&&($('#tDaily').value=S.settings.time);
+function renderTimeline(){
+  $('#timeline').replaceChildren(...TIMELINE.map(([a,b])=>{const li=el('li');li.append(el('b',a+': '),b.toString());return li}));
+  const a=el('a',SRC.time.t);a.href=SRC.time.u;a.target='_blank';a.rel='noopener';$('#timeline').append(a)}
+function sheetText(){
+  const roles=[['S',T('اصلی','main')],['H',T('کمکی','helping')],['T',T('کشش','stretch')]];
+  return [T('برگه‌ی بازبینی: برنامه‌ی روزانه‌ی گودی کمر (بزرگسال، کارمند پشت‌میزی)','Review sheet: daily lower-back arch routine (adult desk worker)'),
+    T('وضعیت: توسط متخصص تأیید نشده است.','Status: not approved by a specialist.'),'',
+    ...EX.map((e,i)=>`${fa(i+1)}. ${e.name} — ${T('عضلات (نقش اصلی/کمکی/کشش)','muscles (main/helping/stretch role)')}: ${roles.map(([r,t])=>{const a=e.muscles.filter(x=>x.role===r).map(x=>x.en);return a.length?t+': '+a.join(', '):''}).filter(Boolean).join(T('؛ ','; '))}
+   ${e.hold?`${fa(e.sets)}×${fa(e.hold)} ${T('ثانیه هر طرف','sec each side')}`:`${fa(e.sets)}×${fa(e.reps)} ${T('تکرار','reps')}`}\n   ${T('اجرا','How')}: ${e.how.join(' ')}\n   ${T('نظر متخصص: [ ] تأیید  [ ] اصلاح  [ ] حذف','Specialist: [ ] approve  [ ] change  [ ] remove')}`),
+    '',T('استراحت: هر ۳۰–۴۵ دقیقه، ایستاده با یک پا عقب، تیلت لگن ۵ بار برای هر طرف.','Break: every 30–45 minutes, standing with one foot back, 5 pelvic tucks on each side.'),
+    T('توقف: درد تیرکشنده، بی‌حسی، ضعف، یا دردی که با تمرین بیشتر شود یا بماند.','Stop: shooting pain, numbness, weakness, or pain that rises with exercise or lingers.'),
+    T('ارجاع قبل از شروع: علائم هشدار، بارداری، اسپوندیلولیستزی، دیسک با درد پا، پوکی استخوان، جراحی اخیر.','Refer before starting: warning signs, pregnancy, spondylolisthesis, disc problem with leg pain, osteoporosis, recent surgery.'),'',
+    T('نام و امضای متخصص:                 تاریخ:','Specialist name and signature:                 Date:')].join('\n')}
+$('#copySheet').onclick=()=>copy(sheetText(),$('#sheet'));
+$('#dlSheet').onclick=async()=>{if(!await saveFile('physio-review.txt',sheetText()))toast(T('دانلود اینجا در دسترس نیست؛ از «کپی برگه» استفاده کن','Download isn’t available here; use “Copy sheet”'))};
+
+const EN={
+"h1": "BackMate",
+"tagline": "Your back’s desk-day companion",
+"subtitle": "A daily routine for an arched lower back, made for people who sit at a desk for hours: about 8 to 11 minutes, on the floor, no equipment.",
+"gateH": "Before your first session: safety screening",
+"gateP": "Tick anything that applies to you:",
+"gateStop": "With any of these, see a doctor or physiotherapist first. Loss of bladder or bowel control, numbness in the saddle area, or worsening leg weakness is an <b>emergency</b>.",
+"cleared": "A doctor or physiotherapist has seen me and cleared these exercises.",
+"tab_today": "Today",
+"tab_progress": "Progress",
+"tab_remind": "Reminders",
+"tab_safety": "Safety",
+"modeAria": "Exercise view",
+"mode3d": "Our 3D model",
+"modeVideo": "Real video (YouTube)",
+"stageAria": "3D anatomy model; drag to rotate",
+"vSide": "Side",
+"vQuarter": "3/4",
+"vTop": "Top",
+"vZoom": "Lower back",
+"vSample": "A video example of this exercise",
+"vLink": "▶ Watch on YouTube",
+"vNote": "The video opens in a new tab (claude.ai does not allow YouTube to play inside the page). It is an outside video and does not endorse this routine; some details may differ.",
+"layFocus": "Working muscles",
+"layAll": "All muscles",
+"layBones": "Skeleton only",
+"legend": "<i style=\"background:rgb(232,72,40)\"></i>Main role <i style=\"background:rgb(240,165,20)\"></i>Helping / stabilising <i style=\"background:rgb(86,110,235)\"></i>Stretch · Lumbar vertebrae: green neutral/flat, yellow arched",
+"next_ex": "Next exercise",
+"musclesH": "Which muscles? (tap one to see it on its own)",
+"roleNote": "The muscle roles are our reading of general anatomical function. The studies below measured only some of these muscles.",
+"whyH": "Why it works",
+"longH": "Over the long term",
+"timelineH": "When the body changes",
+"howH": "How to do it",
+"planH": "Today's routine",
+"planAria": "Routine length",
+"optFull": "Full (about 8 min; 11 with the optional one)",
+"optQuick": "Quick: one set (about 5 min)",
+"painH": "Back pain today:",
+"painAria": "Pain from zero to ten",
+"painNote": "0 = no pain. If pain rises during an exercise or lingers afterwards, use a smaller range or stop, and ask a professional.",
+"painStop": "Stop at once if you feel pain shooting into a leg, tingling, numbness or weakness.",
+"breakH": "Desk break (1 minute)",
+"breakP": "Stand up every 30 to 45 minutes. Step one foot back, squeeze that glute and tuck your pelvis under: 5 times on each side.",
+"showBreak": "Show me",
+"logBreak": "I took a break",
+"statStreak": "days in a row",
+"statWeek": "full days in the last 7",
+"statBreaks": "breaks today",
+"calH": "Last 28 days",
+"calNote": "Darker means more exercises; darkest means the full routine. The oldest day comes first in the top row.",
+"trendH": "Pain trend (0 to 10)",
+"tableH": "Data table",
+"r1H": "1. Calendar reminder (the most reliable way)",
+"r1P": "Add the calendar file and your phone or computer will remind you even when this page is closed.",
+"timeLbl": "Workout time",
+"irWeek": "My work week is Saturday to Wednesday",
+"icsBtn": "Download calendar file (.ics)",
+"icsCopy": "Copy file text",
+"gcal": "Add workout to Google Calendar",
+"r2H": "2. Desktop notifications (Claude app)",
+"deskInstall": "Install as app",
+"deskTest": "Test notification",
+"r3H": "3. In-page timer",
+"r3P": "While the page is open it alerts you with a sound and a message after each interval (the installed app also sends a system notification).",
+"every": "Every",
+"minutes": "minutes",
+"evH": "What the evidence says (honestly)",
+"evList": "<li>Some arch in the lower back is <b>normal</b>. One systematic review found no difference in curve angle between people with and without back pain (<a href=\"https://pmc.ncbi.nlm.nih.gov/articles/PMC4096432\" target=\"_blank\" rel=\"noopener\">Laird 2014</a>). Another linked disc-related back pain with a <i>smaller</i> curve (<a href=\"https://pubmed.ncbi.nlm.nih.gov/28476690/\" target=\"_blank\" rel=\"noopener\">Chun 2017</a>).</li><li>The effect of exercise on the curve angle itself is not settled: one meta-analysis saw no clear effect (<a href=\"https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0216180\" target=\"_blank\" rel=\"noopener\">2019</a>) and another reported a moderate one (<a href=\"https://mdpi.com/1660-4601/19/8/4906/htm\" target=\"_blank\" rel=\"noopener\">2022</a>).</li><li>Small 8-week trials have reported less arch and stronger trunk muscles (<a href=\"https://journals.plos.org/plosone/article?id=10.1371%2Fjournal.pone.0337804\" target=\"_blank\" rel=\"noopener\">example, 30 women</a>).</li><li>Breaking up long sitting with short pauses can reduce back discomfort; 30 minutes is a common interval, but no “best number” is proven (<a href=\"https://pubmed.ncbi.nlm.nih.gov/26674405/\" target=\"_blank\" rel=\"noopener\">laboratory study</a>).</li>",
+"evGoal": "So the aim is not to “flatten your back”. It is a stronger abdomen and glutes, a looser front of the hip and more comfortable sitting. The sets and reps are common exercise-therapy amounts, not a proven prescription.",
+"seeH": "When to see a professional",
+"seeList": "<li>Loss of bladder or bowel control, saddle numbness or worsening leg weakness: emergency.</li><li>Fever, unexplained weight loss, a history of cancer, pain after an injury, pain at night or at rest.</li><li>Pain lasting more than a few weeks, or getting worse with exercise.</li><li>Pregnancy, spondylolisthesis, a disc problem with leg pain, recent surgery or osteoporosis: get advice before starting.</li>",
+"redo": "Redo the screening",
+"revH": "Review sheet for a physiotherapist",
+"revP": "<b>No physiotherapist has approved</b> this routine. Send the sheet to your own specialist to approve or adjust the exercises for your body.",
+"copySheet": "Copy sheet",
+"dlSheet": "Download text",
+"resH": "Record the review result",
+"rName": "Physiotherapist's name",
+"rDate": "Review date",
+"rSave": "Save",
+"rClear": "Clear",
+"attr": "Anatomy model: <a href=\"https://github.com/Z-Anatomy/Models-of-human-anatomy\" target=\"_blank\" rel=\"noopener\">Z-Anatomy</a> (Gauthier Kervyn, Marcin Zielinski, Lluis Vinent, Kousaku Okubo), based on <a href=\"https://dbarchive.biosciencedbc.jp/en/bodyparts3d/download.html\" target=\"_blank\" rel=\"noopener\">BodyParts3D</a>, The Database Center for Life Science; lightweight version by <a href=\"https://github.com/lebenegames/anatomy-yoga-model\" target=\"_blank\" rel=\"noopener\">lebenegames</a>. Licence <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noopener\">CC BY-SA 4.0</a>. Our changes: the model is attached to joints, coloured and animated; these changes are under the same licence.",
+"approx": "Bone and muscle positions in the standing pose come from the atlas. The shape change during movement is approximate and educational, not a biomechanical simulation."
+};
+const FA={};
+const PERSIAN_ATTR={"modeAria": "نمای حرکت", "stageAria": "مدل سه‌بعدی آناتومی؛ برای چرخاندن بکش", "planAria": "نسخه‌ی برنامه", "painAria": "درد از صفر تا ده", "rDate": "تاریخ بازبینی", "rName": "نام فیزیوتراپیست"};
+/* two sentences are only true inside claude.ai; replace them before the Persian originals are recorded */
+if(!HOSTED){
+  $('[data-i18n="r2H"]').textContent='۲. اعلان مرورگر';EN.r2H='2. Browser notifications';
+  $('[data-i18n="vNote"]').textContent='ویدیوی بیرونی است و این برنامه را تأیید نمی‌کند؛ ممکن است جزئیاتش کمی فرق داشته باشد.';
+  EN.vNote='This is an outside video and does not endorse this routine; some details may differ.';
+}
+/* writes every string that does not depend on the current exercise */
+function applyLang(){
+  const en=LANG==='en',root=document.documentElement;
+  root.lang=LANG;root.dir=en?'ltr':'rtl';
+  document.title=T('کمریار','BackMate');
+  for(const [sel,key,get,set] of [['[data-i18n]','i18n',n=>n.innerHTML,(n,v)=>n.innerHTML=v],
+      ['[data-i18n-aria]','i18nAria',n=>n.getAttribute('aria-label'),(n,v)=>n.setAttribute('aria-label',v)],
+      ['[data-i18n-ph]','i18nPh',n=>n.placeholder,(n,v)=>n.placeholder=v]])
+    $$(sel).forEach(n=>{const k=n.dataset[key];if(!(k in FA))FA[k]=get(n)||PERSIAN_ATTR[k];set(n,en?EN[k]:FA[k])});
+  $$('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
+  $$('#every option').forEach(o=>o.textContent=fa(+o.value));
+  $$('#flags span').forEach((n,i)=>n.textContent=FLAGS[i]);
+  if(S.settings.irWeek===undefined)$('#irWeek').checked=!en;
+  gateUpdate();weekLabel();gcal();soundLabel();hqLabel();btLabel();deskText();startLabel();renderTimeline();
+  $('#sheet').textContent=sheetText();$('#sync').textContent=syncMsg;
+  if(loadMsg)$('#loading').textContent=loadMsg;
+  $('#icsOut').hidden=true;$('#toast').style.display='none';$('#tip').style.display='none';$('#next').textContent='';
+}
+/* switch without losing the running session, the open tab or anything saved */
+function useLang(v){
+  LANG=v;local.set('lordosis.lang',v);
+  applyLang();render();showEx();
+  if(run){run.steps=buildSteps(run.ex);const st=run.steps[run.i];$('#big').textContent=fa(Math.ceil(st.dur-run.t));$('#status').textContent=st.label}
+  else{$('#big').textContent=fa(0);$('#status').textContent=readyText()}
+  keepInMenuBar();
+}
+$$('[data-lang]').forEach(b=>b.onclick=()=>{if(b.dataset.lang===LANG)return;S.settings.lang=b.dataset.lang;useLang(b.dataset.lang);save('settings')});
+S.settings.irWeek!==undefined&&($('#irWeek').checked=S.settings.irWeek);
+applyLang();init3D();tab('today');select(0);gateCheck();connect();extras();
+requestAnimationFrame(frame);
+let lastDay=dkey();setInterval(()=>{if(dkey()!==lastDay){lastDay=dkey();render()}},60000);
+</script>
+</body>
+</html>

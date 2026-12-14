@@ -1059,6 +1059,17 @@ $('#deskTest').onclick=async()=>{
   notify(T('اعلان کار می‌کند.','Notifications work.'))};
 if(!HOSTED&&'Notification' in window)$('#deskTest').hidden=false;
 
+/* keep a phone awake during a guided session; otherwise the screen locks mid-hold and the timer stops */
+let wake=null,waking=false;
+async function syncWake(){
+  const want=!!run&&!run.paused&&document.visibilityState==='visible';
+  if(want&&!wake&&!waking&&navigator.wakeLock){
+    waking=true;
+    try{const w=await navigator.wakeLock.request('screen');wake=w;w.addEventListener('release',()=>{if(wake===w)wake=null})}catch(e){}
+    waking=false}
+  else if(!want&&wake){const w=wake;wake=null;w.release().catch(()=>{})}
+}
+setInterval(syncWake,500);
 /* timers keep going when rAF is throttled */
 setInterval(tickRun,100);
 S.settings.mode&&(mode=S.settings.mode,$('#mode').value=mode);

@@ -1202,6 +1202,12 @@ $$('[data-lang]').forEach(b=>b.onclick=()=>{if(b.dataset.lang===LANG)return;S.se
 S.settings.irWeek!==undefined&&($('#irWeek').checked=S.settings.irWeek);
 applyLang();init3D();tab('today');select(0);gateCheck();connect();extras();
 requestAnimationFrame(frame);
+/* each tab saves the whole state, so adopt what another tab wrote; otherwise the next save here wipes it */
+addEventListener('storage',e=>{
+  if(e.key!==KEY||!e.newValue)return;
+  try{const c=JSON.parse(e.newValue);if(!c||!c.S)return;S=c.S;dirty=new Set(c.dirty||[])}catch(err){return}
+  render();gateCheck();
+});
 let lastDay=dkey();setInterval(()=>{if(dkey()!==lastDay){lastDay=dkey();render()}},60000);
 </script>
 </body>

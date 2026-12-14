@@ -1024,7 +1024,8 @@ const deskText=()=>$('#deskMsg').textContent={
 const btLabel=()=>$('#breakTimer').textContent=bt?T('خاموش کردن','Turn off'):T('روشن کردن','Turn on');
 async function notify(body){toast(body);beep(740,.5);
   if(desktop&&desktop.notification){try{await desktop.notification.show({body})}catch(e){deskState='denied';deskText()}}
-  else if(webNotify()){try{new Notification(T('کمریار','BackMate'),{body})}catch(e){}}}
+  else if(webNotify()){try{new Notification(T('کمریار','BackMate'),{body})}
+    catch(e){deskState='denied';deskText();toast(body+' — '+$('#deskMsg').textContent)}}}
 const webNotify=()=>!HOSTED&&'Notification' in window&&Notification.permission==='granted';
 const local={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 function startBreaks(){const every=+$('#every').value*6e4;bt={every,at:Date.now()+every};btLabel();local.set('lordosis.bt',$('#every').value)}
@@ -1057,7 +1058,7 @@ async function extras(){
 $('#deskTest').onclick=async()=>{
   if(!HOSTED&&Notification.permission!=='granted'&&await Notification.requestPermission()!=='granted'){deskState='denied';deskText();return}
   notify(T('اعلان کار می‌کند.','Notifications work.'))};
-if(!HOSTED&&'Notification' in window)$('#deskTest').hidden=false;
+if(!HOSTED){if('Notification' in window)$('#deskTest').hidden=false;else deskState='denied'}
 
 /* keep a phone awake during a guided session; otherwise the screen locks mid-hold and the timer stops */
 let wake=null,waking=false;

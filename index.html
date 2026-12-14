@@ -1057,7 +1057,7 @@ async function extras(){
 }
 $('#deskTest').onclick=async()=>{
   if(!HOSTED&&Notification.permission!=='granted'&&await Notification.requestPermission()!=='granted'){deskState='denied';deskText();return}
-  notify(T('اعلان کار می‌کند.','Notifications work.'))};
+  notify(T('این یک اعلان آزمایشی است.','This is a test notification.'))};
 if(!HOSTED){if('Notification' in window)$('#deskTest').hidden=false;else deskState='denied'}
 
 /* keep a phone awake during a guided session; otherwise the screen locks mid-hold and the timer stops */

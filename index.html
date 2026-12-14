@@ -469,11 +469,13 @@ function setLayer(v){layer=v;$$('[data-layer]').forEach(b=>b.setAttribute('aria-
 
 /* ---------- anatomical 3D: Z-Anatomy meshes rigged to the poses ---------- */
 let renderer,scene,camera,yaw=0,pitch=.12,zoom=false,layer='focus',solo=null,atlas=null,rig=null,quality='lite';
-let center=new THREE.Vector3(0,.4,0),backSide=0,colorKey='';
+/* the page must still work (screening, plan, tracking) when the 3D library is blocked or fails to load */
+const HAS3D=!!window.THREE;
+let center=HAS3D?new THREE.Vector3(0,.4,0):null,backSide=0,colorKey='';
 const stage=$('#stage');
 const V=(x,y,z)=>new THREE.Vector3(x,y,z);
 const BONES=29;                       // pelvis, L5..L1, thorax, neck, head, then 6 limb segments per side
-const uB={value:Array.from({length:BONES},()=>new THREE.Matrix4())}, uArch={value:new THREE.Color(0x1fbf5a)};
+const uB={value:HAS3D?Array.from({length:BONES},()=>new THREE.Matrix4()):[]}, uArch={value:HAS3D?new THREE.Color(0x1fbf5a):null};
 const VERT=`attribute vec2 aBone; attribute float aW; attribute vec4 aCol; attribute float aLum;
 uniform mat4 uB[${BONES}]; uniform vec3 uArch; varying vec3 vN; varying vec4 vC;
 void main(){ mat4 m=uB[int(aBone.x+.5)]*aW+uB[int(aBone.y+.5)]*(1.-aW);
